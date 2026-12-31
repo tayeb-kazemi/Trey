@@ -1,18 +1,31 @@
-name: Trey 24/7 Cloud Scanneron:schedule:- cron: '15 * * * *'workflow_dispatch:push:branches:- mainpaths:- 'cloud_scanner.py'- '.github/workflows/trey_auto.yml'permissions:contents: writejobs:scan-and-publish:runs-on: ubuntu-latesttimeout-minutes: 12steps:
-  - name: Checkout Repository
-    uses: actions/checkout@v4
+name: Trey 24/7 Cloud Scanner
 
-  - name: Set up Python
-    uses: actions/setup-python@v5
-    with:
-      python-version: '3.11'
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "15 * * * *"
+  push:
+    branches: ["main"]
+    paths: ["cloud_scanner.py", ".github/workflows/trey_auto.yml"]
 
-  - name: Run Trey Xray Cloud Scanner
-    run: python3 cloud_scanner.py
+permissions:
+  contents: write
 
-  - name: Commit and Publish Updated Servers
-    run: |
-      git config user.email "action@github.com"
-      git config user.name "Trey Cloud Bot"
-      git add servers.json sub.txt sub_ios.txt smart_*.json || true
-      git diff --staged --quiet || (git commit -m "Auto-update verified Trey servers" && git pull --rebase -X theirs origin main && git push)
+jobs:
+  scan-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run Trey Xray Cloud Scanner
+        run: python3 cloud_scanner.py
+
+      - name: Commit and Publish Updated Servers
+        run: git config user.email "action@github.com" && git config user.name "Trey Cloud Bot" && (for f in servers.json sub.txt sub_ios.txt smart_*.json; do [ ! -f "$f" ] || git add "$f"; done) && (git diff --staged --quiet || (git commit -m "Auto-update verified Trey servers" && git pull --rebase -X theirs origin main && git push))
