@@ -1,25 +1,4 @@
-name: Trey 24/7 Cloud Scanner
-
-on:
-schedule:
-- cron: '15 * * * *'
-workflow_dispatch:
-push:
-branches:
-- main
-paths:
-- 'cloud_scanner.py'
-- '.github/workflows/trey_auto.yml'
-
-permissions:
-contents: write
-
-jobs:
-scan-and-publish:
-runs-on: ubuntu-latest
-timeout-minutes: 12
-
-steps:
+name: Trey 24/7 Cloud Scanneron:schedule:- cron: '15 * * * *'workflow_dispatch:push:branches:- mainpaths:- 'cloud_scanner.py'- '.github/workflows/trey_auto.yml'permissions:contents: writejobs:scan-and-publish:runs-on: ubuntu-latesttimeout-minutes: 12steps:
   - name: Checkout Repository
     uses: actions/checkout@v4
 
@@ -31,13 +10,9 @@ steps:
   - name: Run Trey Xray Cloud Scanner
     run: python3 cloud_scanner.py
 
-  - name: Commit & Publish Updated Servers
+  - name: Commit and Publish Updated Servers
     run: |
-      git config --local user.email "action@github.com"
-      git config --local user.name "Trey Cloud Bot"
+      git config user.email "action@github.com"
+      git config user.name "Trey Cloud Bot"
       git add servers.json sub.txt sub_ios.txt smart_*.json || true
-      if ! git diff --staged --quiet; then
-        git commit -m "⚡ Auto-update verified Trey servers"
-        git pull --rebase origin main || true
-        git push
-      fi
+      git diff --staged --quiet || (git commit -m "Auto-update verified Trey servers" && git pull --rebase -X theirs origin main && git push)
