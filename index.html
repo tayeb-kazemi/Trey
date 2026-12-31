@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Trey</title>
+
+    <!-- تنظیمات تبدیل سایت به اپلیکیشن تمام‌صفحه در آیفون (Safari) و اندروید (PWA) -->
+    <meta name="theme-color" content="#040711">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Trey">
+
+    <!-- ==========================================================================
+         محل قرارگیری آیکون اختصاصی شما برای آیفون و اندروید:
+         کافیست فایل آیکون طراحی‌شده خود را با نام icon.png (مربع، ترجیحاً 512x512)
+         کنار همین فایل index.html در گیت‌هاب آپلود کنید.
+         (اگر نام فایل شما متفاوت است، فقط عبارت ./icon.png را در دو خط زیر تغییر دهید)
+    =========================================================================== -->
+    <link id="customAppleIcon" rel="apple-touch-icon" sizes="180x180" href="./icon.png">
+    <link id="customFavicon" rel="icon" type="image/png" sizes="512x512" href="./icon.png">
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/estedad@latest/index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+
+    <style>
+        :root {
+            --font-fa: "Estedad Variable", "Estedad", Tahoma, system-ui, sans-serif;
+            --font-cyber: "Orbitron", ui-monospace, monospace;
+        }
+        * { font-family: var(--font-fa); box-sizing: border-box; }
+        body {
+            background: radial-gradient(circle at 50% 0%, #0d1830 0%, #040711 65%, #02040a 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 4rem);
+            font-feature-settings: "ss01" on;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+        .ltr { direction: ltr; unicode-bidi: embed; }
+        .font-cyber { font-family: var(--font-cyber) !important; }
+        .font-mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace !important; }
+
+        #bg3dCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.78;
+        }
+
+        .glass-3d {
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.74), rgba(7, 11, 22, 0.90));
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(148, 163, 184, 0.13);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .tayeb-stage { perspective: 900px; }
+        .tayeb-emblem {
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(56, 189, 248, 0.12), rgba(99, 102, 241, 0.18));
+            border: 1px solid rgba(52, 211, 153, 0.38);
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.18), inset 0 0 18px rgba(56, 189, 248, 0.14);
+        }
+        .tayeb-orbit-ring {
+            position: absolute;
+            inset: -4px;
+            border-radius: 16px;
+            border: 1px dashed rgba(52, 211, 153, 0.35);
+            animation: spinSlow 14s linear infinite;
+            pointer-events: none;
+        }
+        .tayeb-text-3d {
+            font-family: var(--font-cyber) !important;
+            letter-spacing: 0.22em;
+            background: linear-gradient(90deg, #34d399 0%, #38bdf8 35%, #ffffff 50%, #818cf8 75%, #34d399 100%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shineFlow 4.5s linear infinite;
+            text-shadow: 0 0 24px rgba(52, 211, 153, 0.35);
+            transform: translateZ(18px);
+        }
+        .tayeb-gyro-cube {
+            width: 22px;
+            height: 22px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: gyroRotate 7s infinite linear;
+        }
+        .tayeb-gyro-cube span {
+            position: absolute;
+            inset: 0;
+            border: 1.8px solid #34d399;
+            border-radius: 6px;
+            box-shadow: 0 0 10px rgba(52, 211, 153, 0.5);
+        }
+        .tayeb-gyro-cube span:nth-child(1) { transform: rotateX(0deg) translateZ(6px); }
+        .tayeb-gyro-cube span:nth-child(2) { transform: rotateY(90deg) translateZ(6px); border-color: #38bdf8; }
+        .tayeb-gyro-cube span:nth-child(3) { transform: rotateX(90deg) translateZ(6px); border-color: #818cf8; }
+
+        .orb-container { perspective: 1100px; }
+        .power-orb {
+            position: relative;
+            width: 178px;
+            height: 178px;
+            border-radius: 9999px;
+            transform-style: preserve-3d;
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: pointer;
+        }
+        .power-orb:hover { transform: scale(1.04) translateY(-3px); }
+        .power-orb:active { transform: scale(0.95); }
+        .orb-ring-1, .orb-ring-2 {
+            position: absolute;
+            inset: -12px;
+            border-radius: 9999px;
+            border: 1.5px solid transparent;
+            pointer-events: none;
+        }
+        .orb-ready .orb-core {
+            background: radial-gradient(circle at 32% 28%, #065f46, #041d24 72%);
+            border: 2px solid #34d399;
+            box-shadow: 0 0 70px rgba(16, 185, 129, 0.42), inset 0 4px 26px rgba(56, 189, 248, 0.35);
+        }
+        .orb-ready .orb-ring-1 {
+            border-top-color: #34d399;
+            border-bottom-color: #38bdf8;
+            animation: spin3D1 5s linear infinite;
+        }
+        .orb-ready .orb-ring-2 {
+            inset: -22px;
+            border-left-color: #818cf8;
+            border-right-color: #34d399;
+            animation: spin3D2 7.5s linear infinite reverse;
+        }
+
+        .orb-scanning .orb-core {
+            background: radial-gradient(circle at 32% 28%, #422006, #0c0a09 74%);
+            border: 2px solid rgba(251, 191, 36, 0.8);
+            box-shadow: 0 0 65px rgba(245, 158, 11, 0.4), inset 0 4px 24px rgba(251, 191, 36, 0.35);
+        }
+        .orb-scanning .orb-ring-1 {
+            border-top-color: #fbbf24;
+            border-right-color: #38bdf8;
+            animation: spin3D1 1.6s linear infinite;
+        }
+        .orb-scanning .orb-ring-2 {
+            inset: -22px;
+            border-bottom-color: #f59e0b;
+            animation: spin3D2 2.4s linear infinite reverse;
+        }
+
+        .server-card-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.18s ease-out, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .server-card-3d:hover {
+            border-color: rgba(52, 211, 153, 0.55);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), 0 0 25px rgba(16, 185, 129, 0.14);
+        }
+
+        @keyframes shineFlow { to { background-position: 220% center; } }
+        @keyframes gyroRotate {
+            0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+            100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(180deg); }
+        }
+        @keyframes spinSlow { to { transform: rotate(360deg); } }
+        @keyframes spin3D1 {
+            0% { transform: rotateX(62deg) rotateY(12deg) rotateZ(0deg); }
+            100% { transform: rotateX(62deg) rotateY(12deg) rotateZ(360deg); }
+        }
+        @keyframes spin3D2 {
+            0% { transform: rotateX(55deg) rotateY(-24deg) rotateZ(0deg); }
+            100% { transform: rotateX(55deg) rotateY(-24deg) rotateZ(360deg); }
+        }
+    </style>
+</head>
+<body class="selection:bg-emerald-500/30 selection:text-emerald-200">
+
+    <canvas id="bg3dCanvas"></canvas>
+
+    <!-- هدر بالایی اپلیکیشن -->
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-slate-950/70 backdrop-blur-2xl">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-400 via-cyan-500 to-indigo-600 p-[1.5px] shadow-lg shadow-emerald-500/25 overflow-hidden">
+                    <div class="w-full h-full rounded-[14px] bg-slate-950 flex items-center justify-center overflow-hidden">
+                        <img id="headerLogoImg" alt="Trey" class="w-full h-full object-cover hidden">
+                        <svg id="fallbackSvgLogo" class="w-6 h-6 text-emerald-400" viewBox="0 0 24 24" fill="none">
+                            <path d="M4 6H20M12 6V20" stroke="url(#tGrad)" stroke-width="3.2" stroke-linecap="round"/>
+                            <circle cx="12" cy="19" r="2" fill="#38bdf8"/>
+                            <defs>
+                                <linearGradient id="tGrad" x1="4" y1="6" x2="20" y2="20" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#34d399"/>
+                                    <stop offset="1" stop-color="#38bdf8"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-xl font-black tracking-tight text-white font-cyber">Trey</h1>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">CLOUD</span>
+                    </div>
+                    <p id="coreSubtitle" class="text-[11px] text-slate-400">در حال بارگذاری سرورهای ابری...</p>
+                </div>
+            </div>
+
+            <!-- نشان سه‌بعدی TAYEB در دسکتاپ -->
+            <div class="tayeb-stage hidden sm:block">
+                <div id="tayebBadge" class="tayeb-emblem px-4 py-2 rounded-2xl flex items-center gap-3 select-none">
+                    <div class="tayeb-orbit-ring"></div>
+                    <div class="tayeb-gyro-cube"><span></span><span></span><span></span></div>
+                    <div class="text-left ltr">
+                        <div class="text-[9px] uppercase tracking-widest text-emerald-300/80 font-semibold">Crafted By</div>
+                        <div class="tayeb-text-3d text-sm font-black">TAYEB</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- دکمه‌های نصب وب‌اپ و QR اشتراک -->
+            <div class="flex items-center gap-2">
+                <button id="openQrSubBtn" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-200 text-xs font-extrabold transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
+                    <span>لینک و QR</span>
+                </button>
+                <button id="installPwaBtn" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/35 text-indigo-200 text-xs font-bold transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                    <span class="hidden sm:inline">نصب اپ</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- نشان سه‌بعدی TAYEB در موبایل -->
+        <div class="sm:hidden px-4 pb-2.5 flex justify-center">
+            <div class="tayeb-emblem px-3.5 py-1 rounded-xl inline-flex items-center gap-2">
+                <div class="tayeb-gyro-cube" style="width:15px;height:15px;"><span></span><span></span><span></span></div>
+                <span class="text-[10px] text-slate-300">CRAFTED BY</span>
+                <span class="tayeb-text-3d text-xs font-black">TAYEB</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-5 space-y-5">
+
+        <!-- مرکز فرماندهی سه‌بعدی -->
+        <section class="glass-3d rounded-[28px] p-5 sm:p-7 relative overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+
+                <!-- ستون راست: انتخاب اپراتور + برنامه اتصال گوشی -->
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="space-y-1.5">
+                        <span class="text-[11px] font-bold text-slate-400 block">۱. اینترنت فعلی گوشی یا مودم شما</span>
+                        <div id="ispGroup" class="grid grid-cols-3 gap-1.5 bg-slate-950/85 p-1.5 rounded-2xl border border-white/10">
+                            <button data-isp="tci" class="isp-btn py-2 rounded-xl text-xs font-extrabold transition">مخابرات</button>
+                            <button data-isp="mci" class="isp-btn py-2 rounded-xl text-xs font-bold transition">همراه اول</button>
+                            <button data-isp="irancell" class="isp-btn py-2 rounded-xl text-xs font-bold transition">ایرانسل</button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <span class="text-[11px] font-bold text-slate-400 block">۲. برنامه نصب‌شده روی گوشی شما</span>
+                        <div id="appTargetGroup" class="grid grid-cols-3 gap-1.5 bg-slate-950/85 p-1.5 rounded-2xl border border-white/10">
+                            <button data-app="hiddify" class="app-btn py-2 rounded-xl text-xs font-extrabold transition">Hiddify</button>
+                            <button data-app="v2rayng" class="app-btn py-2 rounded-xl text-xs font-bold transition">v2rayNG</button>
+                            <button data-app="v2box" class="app-btn py-2 rounded-xl text-xs font-bold transition">V2Box</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2 pt-1">
+                        <button id="livePingBtn" class="py-2.5 px-3 rounded-2xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/30 text-cyan-200 text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
+                            <svg id="pingSpinIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                            <span>پینگ زنده خط من</span>
+                        </button>
+                        <button id="refreshCloudBtn" class="py-2.5 px-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                            <svg id="refreshIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                            <span>دریافت لیست جدید</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ستون مرکز: گوی سه‌بعدی ورود تک‌کلیکی به اپ فیلترشکن -->
+                <div class="lg:col-span-4 flex flex-col items-center justify-center py-2 orb-container">
+                    <div id="powerOrb" class="power-orb orb-ready flex items-center justify-center select-none">
+                        <div class="orb-ring-1"></div>
+                        <div class="orb-ring-2"></div>
+                        <div class="orb-core w-full h-full rounded-full flex flex-col items-center justify-center gap-1.5 relative z-10 text-center px-3">
+                            <svg class="w-10 h-10 text-emerald-300 drop-shadow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                            <span id="orbMainText" class="text-sm font-black tracking-tight text-white">اتصال خودکار</span>
+                            <span id="orbSubText" class="text-[11px] text-emerald-200/90 font-semibold">افزودن به Hiddify</span>
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-slate-400 mt-4 text-center">با لمس گوی، پروفایل هوشمند مستقیم داخل برنامه گوشی شما باز می‌شود</p>
+                </div>
+
+                <!-- ستون چپ: آمار لحظه‌ای -->
+                <div class="lg:col-span-4 grid grid-cols-2 gap-2.5">
+                    <div class="rounded-2xl bg-slate-950/65 border border-white/10 p-3.5 space-y-1">
+                        <span class="text-[11px] text-slate-400 block">موتور ابری</span>
+                        <strong id="statSourceMode" class="text-xs sm:text-sm font-black text-emerald-400 block truncate">آماده به کار</strong>
+                    </div>
+                    <div class="rounded-2xl bg-slate-950/65 border border-white/10 p-3.5 space-y-1">
+                        <span class="text-[11px] text-slate-400 block">سرورهای سالم</span>
+                        <strong id="statReadyCount" class="text-lg font-black font-mono text-emerald-400 block">0</strong>
+                    </div>
+                    <div class="rounded-2xl bg-slate-950/65 border border-white/10 p-3.5 space-y-1">
+                        <span class="text-[11px] text-slate-400 block">کمترین پینگ</span>
+                        <strong id="statBestPing" class="text-sm font-black font-mono text-cyan-300 ltr block">—</strong>
+                    </div>
+                    <div class="rounded-2xl bg-slate-950/65 border border-white/10 p-3.5 space-y-1">
+                        <span class="text-[11px] text-slate-400 block">به‌روزرسانی</span>
+                        <strong id="statLastSync" class="text-xs sm:text-sm font-black font-mono text-indigo-300 ltr block">—</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- نوار پیشرفت تست پینگ و دریافت -->
+            <div id="progressBox" class="hidden mt-5 pt-4 border-t border-white/10 space-y-2">
+                <div class="flex items-center justify-between text-xs">
+                    <span id="progressLabel" class="text-emerald-200 font-semibold">در حال اسکن و بررسی پینگ...</span>
+                    <span id="progressPercent" class="font-mono text-emerald-300 font-bold">0%</span>
+                </div>
+                <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden">
+                    <div id="progressBar" class="h-full bg-gradient-to-r from-emerald-400 via-cyan-400 to-indigo-400 transition-all duration-300 rounded-full" style="width: 0%"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- نوار فیلتر و کپی سریع -->
+        <section class="glass-3d rounded-2xl p-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+            <div class="flex flex-wrap items-center gap-1.5">
+                <button data-filter="all" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950">همه سرورها</button>
+                <button data-filter="reality" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/5 text-slate-300">Reality ضد فیلتر</button>
+                <button data-filter="xhttp" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/5 text-slate-300">XHTTP</button>
+                <button data-filter="tls" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/5 text-slate-300">CDN / TLS</button>
+            </div>
+            <div class="flex items-center gap-2">
+                <button id="copySubLinkQuickBtn" class="flex-1 sm:flex-none px-3.5 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-300 text-xs font-extrabold transition">کپی لینک اشتراک خودکار</button>
+                <button id="copyAllConfigsBtn" class="flex-1 sm:flex-none px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs font-bold transition">کپی همه کانفیگ‌ها</button>
+            </div>
+        </section>
+
+        <!-- لیست کارت‌های سرور -->
+        <section id="serversGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></section>
+    </main>
+
+    <!-- مودال لینک اشتراک هوشمند و بارکد QR تک‌کلیکی -->
+    <div id="subQrModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
+        <div class="glass-3d rounded-3xl max-w-lg w-full p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-base font-black text-white">اتصال تک‌کلیکی و اشتراک زنده</h2>
+                    <p class="text-[11px] text-slate-400">آپدیت خودکار ساعتی + انتخاب هوشمند بهترین پینگ</p>
+                </div>
+                <button data-close="subQrModal" class="p-2 rounded-xl bg-white/10 text-slate-300">✕</button>
+            </div>
+
+            <div class="flex justify-center bg-white p-4 rounded-2xl w-fit mx-auto"><div id="mainSubQrBox"></div></div>
+
+            <!-- دکمه‌های باز کردن مستقیم داخل اپ‌های آیفون و اندروید -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                <a id="deepHiddifyBtn" href="#" class="py-3 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-center transition">
+                    ورود خودکار به Hiddify (پیشنهادی)
+                </a>
+                <a id="deepV2rayNgBtn" href="#" class="py-3 px-4 rounded-2xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-center transition">
+                    ورود خودکار به v2rayNG (اندروید)
+                </a>
+                <a id="deepV2BoxBtn" href="#" class="py-3 px-4 rounded-2xl bg-indigo-500 hover:bg-indigo-400 text-white font-extrabold text-center transition">
+                    ورود خودکار به V2Box (آیفون)
+                </a>
+                <a id="deepStreisandBtn" href="#" class="py-3 px-4 rounded-2xl bg-white/10 hover:bg-white/15 text-slate-100 font-extrabold text-center transition">
+                    ورود خودکار به Streisand (آیفون)
+                </a>
+            </div>
+
+            <div class="space-y-2 text-xs pt-2 border-t border-white/10">
+                <div class="p-3 rounded-2xl bg-slate-950/90 border border-emerald-500/25 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <span class="text-[10px] text-emerald-400 block font-bold">لینک هوشمند Auto-Ping (مخصوص Hiddify آیفون و اندروید)</span>
+                        <code id="smartUrlCode" class="font-mono text-[11px] text-slate-300 ltr block truncate"></code>
+                    </div>
+                    <button id="copySmartUrlBtn" class="px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold shrink-0">کپی</button>
+                </div>
+                <div class="p-3 rounded-2xl bg-slate-950/90 border border-white/10 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <span class="text-[10px] text-cyan-400 block font-bold">لینک اشتراک عمومی (v2rayNG / V2Box / Streisand)</span>
+                        <code id="uniUrlCode" class="font-mono text-[11px] text-slate-300 ltr block truncate"></code>
+                    </div>
+                    <button id="copyUniUrlBtn" class="px-3 py-1.5 rounded-xl bg-cyan-500 text-slate-950 font-extrabold shrink-0">کپی</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال راهنمای نصب روی صفحه اصلی آیفون (Safari) و اندروید -->
+    <div id="pwaGuideModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
+        <div class="glass-3d rounded-3xl max-w-md w-full p-5 sm:p-6 space-y-4 text-xs">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-black text-white">افزودن Trey به لیست برنامه‌های گوشی</h3>
+                <button data-close="pwaGuideModal" class="p-1.5 rounded-xl bg-white/10">✕</button>
+            </div>
+            <div class="space-y-3 leading-relaxed text-slate-300">
+                <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-400/25 space-y-1.5">
+                    <strong class="text-emerald-300 block text-sm">در آیفون (مرورگر Safari):</strong>
+                    <p>۱. دکمه <strong>Share</strong> (مربع با فلش رو به بالا در نوار پایین سافاری) را لمس کنید.</p>
+                    <p>۲. گزینه <strong>Add to Home Screen</strong> را بزنید و در بالا روی <strong>Add</strong> کلیک کنید.</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-cyan-500/10 border border-cyan-400/25 space-y-1.5">
+                    <strong class="text-cyan-300 block text-sm">در اندروید (مرورگر Chrome):</strong>
+                    <p>۱. منوی سه‌نقطه بالای کروم را بزنید.</p>
+                    <p>۲. گزینه <strong>Add to Home screen</strong> یا <strong>Install app</strong> را انتخاب کنید.</p>
+                </div>
+            </div>
+            <button data-close="pwaGuideModal" class="w-full py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold">متوجه شدم</button>
+        </div>
+    </div>
+
+    <!-- مودال QR تک سرور -->
+    <div id="singleQrModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
+        <div class="glass-3d rounded-3xl max-w-sm w-full p-5 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 id="singleQrTitle" class="text-sm font-black font-cyber text-emerald-300">Trey 01</h3>
+                <button data-close="singleQrModal" class="p-1.5 rounded-xl bg-white/10">✕</button>
+            </div>
+            <div class="flex justify-center bg-white p-4 rounded-2xl w-fit mx-auto"><div id="singleQrBox"></div></div>
+            <div id="singleQrMeta" class="grid grid-cols-2 gap-2 text-xs bg-slate-950/80 p-3 rounded-2xl border border-white/10"></div>
+            <button id="singleModalCopyBtn" class="w-full py-2.5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold">کپی کانفیگ سرور</button>
+        </div>
+    </div>
+
+    <div id="toastWrap" class="fixed bottom-4 left-4 right-4 sm:right-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            /* =====================================================================
+               ذخیره‌ساز ایمن (جلوگیری از کرش SecurityError در سافاری، وب‌ویو و پیش‌نمایش)
+               ===================================================================== */
+            const memoryStore = {};
+            function safeGet(key, fallback) {
+                try {
+                    const val = window.localStorage.getItem(key);
+                    return val !== null ? val : fallback;
+                } catch (e) {
+                    return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : fallback;
+                }
+            }
+            function safeSet(key, val) {
+                memoryStore[key] = String(val);
+                try {
+                    window.localStorage.setItem(key, String(val));
+                } catch (e) {}
+            }
+
+            function isHttpEnvironment() {
+                return window.location.protocol === 'http:' || window.location.protocol === 'https:';
+            }
+
+            const ISP_FRAGMENTS = {
+                tci:      { title: 'مخابرات',   frag: '10-30,10-20,tlshello' },
+                mci:      { title: 'همراه اول', frag: '5-15,5-12,tlshello' },
+                irancell: { title: 'ایرانسل',   frag: '20-50,5-15,tlshello' }
+            };
+
+            // مخازن زنده ضد فیلتر با میرورهای چندگانه برای دریافت تضمینی در اینترنت ایران
+            const LIVE_CDN_SOURCES = [
+                'https://cdn.jsdelivr.net/gh/ShatakVPN/ConfigForge-V2Ray@main/configs/ir/light.txt',
+                'https://fastly.jsdelivr.net/gh/hamedcode/port-based-v2ray-configs@main/sub/top100.txt',
+                'https://cdn.jsdelivr.net/gh/MatinGhanbari/v2ray-configs@main/subscriptions/filtered/subs/vless.txt',
+                'https://cdn.jsdelivr.net/gh/Alirewa/V2ray-Configs@main/sub1.txt',
+                'https://fastly.jsdelivr.net/gh/barry-far/V2ray-Configs@main/Splitted-By-Protocol/vless.txt',
+                'https://gcore.jsdelivr.net/gh/Epodonios/v2ray-configs@main/Splitted-By-Protocol/vless.txt'
+            ];
+
+            // لینک اشتراک پشتیبان آنلاین برای زمانی که اکشن گیت‌هاب هنوز فایل‌های مخزن را نساخته است
+            const FALLBACK_REMOTE_SUB = LIVE_CDN_SOURCES[0];
+
+            const state = {
+                servers: [],
+                filter: 'all',
+                isp: safeGet('trey_isp', 'tci'),
+                targetApp: safeGet('trey_app', 'hiddify'),
+                isBusy: false,
+                cloudVerified: false,
+                hasSmartJsonOnHost: false,
+                hasSubTxtOnHost: false,
+                updatedAt: '—',
+                activeServer: null,
+                deferredInstallPrompt: null
+            };
+
+            if (!ISP_FRAGMENTS[state.isp]) state.isp = 'tci';
+            if (!['hiddify', 'v2rayng', 'v2box'].includes(state.targetApp)) state.targetApp = 'hiddify';
+
+            const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+            /* =====================================================================
+               درخواست شبکه با تایم‌اوت هوشمند (جلوگیری از قفل شدن روی میرورهای کند)
+               ===================================================================== */
+            async function fetchWithTimeout(url, timeoutMs = 6500, options = {}) {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), timeoutMs);
+                try {
+                    const response = await fetch(url, { ...options, signal: controller.signal });
+                    clearTimeout(timer);
+                    return response;
+                } catch (err) {
+                    clearTimeout(timer);
+                    throw err;
+                }
+            }
+
+            /* =====================================================================
+               تولید بارکد QR برداری بدون محدودیت طول کاراکتر (رفع ارور Overflow)
+               ===================================================================== */
+            function renderQrCode(container, text) {
+                if (!container) return;
+                container.innerHTML = '';
+                const payload = String(text || '').trim();
+                if (!payload) return;
+
+                try {
+                    if (typeof window.qrcode === 'function') {
+                        const qr = window.qrcode(0, 'L'); // 0 = تشخیص خودکار نسخه ۱ تا ۴۰ بدون سرریز طول
+                        qr.addData(payload);
+                        qr.make();
+                        container.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+                        const svg = container.querySelector('svg');
+                        if (svg) {
+                            svg.style.width = '184px';
+                            svg.style.height = '184px';
+                            svg.style.display = 'block';
+                        }
+                        return;
+                    }
+                } catch (e) {}
+
+                // پشتیبان تصویری در صورت عدم بارگذاری اسکریپت CDN
+                const img = document.createElement('img');
+                img.width = 184;
+                img.height = 184;
+                img.alt = 'QR Code';
+                img.className = 'block rounded-lg';
+                img.src = `https://api.qrserver.com/v1/create-qr-code/?size=184x184&data=${encodeURIComponent(payload)}`;
+                container.appendChild(img);
+            }
+
+            /* =====================================================================
+               تنظیم خودکار PWA و آیکون اختصاصی (مقاوم در برابر پیش‌نمایش و نبودن فایل)
+               ===================================================================== */
+            function setupDynamicPWA() {
+                const makeFallbackIcon = () => {
+                    try {
+                        const c = document.createElement('canvas');
+                        c.width = 512; c.height = 512;
+                        const g = c.getContext('2d');
+                        const grad = g.createLinearGradient(0, 0, 512, 512);
+                        grad.addColorStop(0, '#09152b');
+                        grad.addColorStop(1, '#052e2b');
+                        g.fillStyle = grad;
+                        g.fillRect(0, 0, 512, 512);
+                        g.strokeStyle = '#34d399';
+                        g.lineWidth = 18;
+                        g.beginPath();
+                        g.arc(256, 256, 200, 0, Math.PI * 2);
+                        g.stroke();
+                        g.fillStyle = '#ecfdf5';
+                        g.font = '900 250px sans-serif';
+                        g.textAlign = 'center';
+                        g.textBaseline = 'middle';
+                        g.fillText('T', 256, 272);
+                        return c.toDataURL('image/png');
+                    } catch (e) {
+                        return '';
+                    }
+                };
+
+                const attachManifest = (iconSrc) => {
+                    if (!isHttpEnvironment() || !iconSrc) return;
+                    try {
+                        const cleanStartUrl = window.location.href.split('#')[0].split('?')[0];
+                        const manifest = {
+                            name: 'Trey Smart Cloud',
+                            short_name: 'Trey',
+                            description: 'Trey Smart Anti-DPI Cloud — Crafted by TAYEB',
+                            start_url: cleanStartUrl,
+                            display: 'standalone',
+                            background_color: '#040711',
+                            theme_color: '#040711',
+                            dir: 'rtl',
+                            lang: 'fa',
+                            icons: [
+                                { src: iconSrc, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+                                { src: iconSrc, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+                            ]
+                        };
+                        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+                        const link = document.createElement('link');
+                        link.rel = 'manifest';
+                        link.href = URL.createObjectURL(blob);
+                        document.head.appendChild(link);
+                    } catch (e) {}
+                };
+
+                const applyFallbackIcons = () => {
+                    const fb = makeFallbackIcon();
+                    if (!fb) return;
+                    const appleEl = document.getElementById('customAppleIcon');
+                    const favEl = document.getElementById('customFavicon');
+                    if (appleEl) appleEl.href = fb;
+                    if (favEl) favEl.href = fb;
+                    attachManifest(fb);
+                };
+
+                if (!isHttpEnvironment()) {
+                    applyFallbackIcons();
+                } else {
+                    try {
+                        const customIconHref = document.getElementById('customAppleIcon')?.getAttribute('href') || './icon.png';
+                        const absoluteIconUrl = new URL(customIconHref, window.location.href).href;
+                        const probeImg = new Image();
+                        probeImg.onload = () => {
+                            const headerImg = document.getElementById('headerLogoImg');
+                            const fallbackSvg = document.getElementById('fallbackSvgLogo');
+                            if (headerImg) {
+                                headerImg.src = absoluteIconUrl;
+                                headerImg.classList.remove('hidden');
+                            }
+                            if (fallbackSvg) fallbackSvg.classList.add('hidden');
+                            attachManifest(absoluteIconUrl);
+                        };
+                        probeImg.onerror = applyFallbackIcons;
+                        probeImg.src = absoluteIconUrl;
+                    } catch (e) {
+                        applyFallbackIcons();
+                    }
+                }
+
+                window.addEventListener('beforeinstallprompt', (e) => {
+                    e.preventDefault();
+                    state.deferredInstallPrompt = e;
+                });
+            }
+
+            /* =====================================================================
+               موتور گرافیکی سه‌بعدی پس‌زمینه و نشان هولوگرافیک TAYEB
+               ===================================================================== */
+            function init3DEngine() {
+                const canvas = document.getElementById('bg3dCanvas');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                if (!ctx) return;
+
+                let w = canvas.width = window.innerWidth || 360;
+                let h = canvas.height = window.innerHeight || 640;
+                window.addEventListener('resize', () => {
+                    w = canvas.width = window.innerWidth || 360;
+                    h = canvas.height = window.innerHeight || 640;
+                });
+
+                let mouseX = 0, mouseY = 0;
+                window.addEventListener('mousemove', (e) => {
+                    mouseX = (e.clientX / Math.max(1, w) - 0.5) * 2;
+                    mouseY = (e.clientY / Math.max(1, h) - 0.5) * 2;
+                    const badge = document.getElementById('tayebBadge');
+                    if (badge) {
+                        const rect = badge.getBoundingClientRect();
+                        const bx = (e.clientX - (rect.left + rect.width / 2)) / 220;
+                        const by = (e.clientY - (rect.top + rect.height / 2)) / 220;
+                        const clamp = (v) => Math.max(-18, Math.min(18, v));
+                        badge.style.transform = `rotateY(${clamp(bx * 14)}deg) rotateX(${clamp(-by * 14)}deg)`;
+                    }
+                });
+
+                const nodes = [];
+                const count = 60;
+                for (let i = 0; i < count; i++) {
+                    const phi = Math.acos(-1 + (2 * i) / count);
+                    const theta = Math.sqrt(count * Math.PI) * phi;
+                    nodes.push({ x: Math.cos(theta) * Math.sin(phi), y: Math.sin(theta) * Math.sin(phi), z: Math.cos(phi) });
+                }
+
+                let angleY = 0, angleX = 0;
+                function frame() {
+                    ctx.clearRect(0, 0, w, h);
+                    const speed = state.isBusy ? 0.018 : 0.0055;
+                    angleY += speed + mouseX * 0.0025;
+                    angleX += speed * 0.5 + mouseY * 0.0025;
+
+                    const radius = Math.min(w, h) * 0.35;
+                    const cx = w * 0.5, cy = h * 0.38;
+                    const palette = state.isBusy ? [251, 191, 36] : [52, 211, 153];
+
+                    const projected = nodes.map(n => {
+                        const x1 = n.x * Math.cos(angleY) - n.z * Math.sin(angleY);
+                        const z1 = n.z * Math.cos(angleY) + n.x * Math.sin(angleY);
+                        const y1 = n.y * Math.cos(angleX) - z1 * Math.sin(angleX);
+                        const z2 = z1 * Math.cos(angleX) + n.y * Math.sin(angleX);
+                        const scale = 420 / Math.max(60, 420 + z2 * radius * 0.45);
+                        return { sx: cx + x1 * radius * scale, sy: cy + y1 * radius * scale, z: z2, scale };
+                    });
+
+                    for (let i = 0; i < projected.length; i++) {
+                        for (let j = i + 1; j < projected.length; j++) {
+                            const dist = Math.hypot(projected[i].sx - projected[j].sx, projected[i].sy - projected[j].sy);
+                            if (dist < radius * 0.42) {
+                                const alpha = (1 - dist / (radius * 0.42)) * 0.15;
+                                ctx.strokeStyle = `rgba(${palette[0]}, ${palette[1]}, ${palette[2]}, ${alpha})`;
+                                ctx.lineWidth = 1;
+                                ctx.beginPath();
+                                ctx.moveTo(projected[i].sx, projected[i].sy);
+                                ctx.lineTo(projected[j].sx, projected[j].sy);
+                                ctx.stroke();
+                            }
+                        }
+                    }
+
+                    for (const p of projected) {
+                        const alpha = Math.max(0.15, (p.z + 1.2) * 0.35);
+                        ctx.fillStyle = `rgba(${palette[0]}, ${palette[1]}, ${palette[2]}, ${alpha})`;
+                        ctx.beginPath();
+                        ctx.arc(p.sx, p.sy, 2.1 * p.scale, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    requestAnimationFrame(frame);
+                }
+                requestAnimationFrame(frame);
+            }
+
+            function toast(msg, type = 'info') {
+                const wrap = document.getElementById('toastWrap');
+                if (!wrap) return;
+                const cls = {
+                    success: 'bg-emerald-500 text-slate-950',
+                    error: 'bg-rose-600 text-white',
+                    warning: 'bg-amber-400 text-slate-950',
+                    info: 'bg-slate-800 text-white border border-white/10'
+                }[type] || 'bg-slate-800 text-white';
+                const el = document.createElement('div');
+                el.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-2xl text-xs font-extrabold transition-all ${cls}`;
+                el.textContent = msg;
+                wrap.appendChild(el);
+                setTimeout(() => { try { el.remove(); } catch (_) {} }, 3600);
+            }
+
+            /* =====================================================================
+               کپی ایمن در کلیپ‌بورد (سازگار با سافاری آیفون، اندروید و iFrame)
+               ===================================================================== */
+            function copyText(text, msg) {
+                const value = String(text || '');
+                if (!value) return false;
+
+                const fallbackExecCopy = () => {
+                    try {
+                        const ta = document.createElement('textarea');
+                        ta.value = value;
+                        ta.setAttribute('readonly', '');
+                        ta.style.position = 'fixed';
+                        ta.style.top = '-9999px';
+                        ta.style.opacity = '0';
+                        document.body.appendChild(ta);
+                        ta.focus();
+                        ta.select();
+                        ta.setSelectionRange(0, value.length);
+                        const ok = document.execCommand('copy');
+                        document.body.removeChild(ta);
+                        if (ok && msg) toast(msg, 'success');
+                        return ok;
+                    } catch (e) {
+                        return false;
+                    }
+                };
+
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(value)
+                        .then(() => { if (msg) toast(msg, 'success'); })
+                        .catch(() => { fallbackExecCopy(); });
+                    return true;
+                }
+                return fallbackExecCopy();
+            }
+
+            function getBaseRepoUrl() {
+                if (!isHttpEnvironment()) return '';
+                const loc = window.location.href.split('#')[0].split('?')[0];
+                if (loc.endsWith('/')) return loc;
+                const lastSlash = loc.lastIndexOf('/');
+                return lastSlash !== -1 ? loc.substring(0, lastSlash + 1) : (loc + '/');
+            }
+
+            function getSubscriptionUrls() {
+                const base = getBaseRepoUrl();
+                // اگر فایل‌های ابری مخزن ساخته شده باشند از آدرس مخزن شما وگرنه از اشتراک زنده CDN استفاده می‌کند تا هرگز ارور 404 ندهد
+                if (base && state.cloudVerified) {
+                    const smartUrl = state.hasSmartJsonOnHost ? `${base}smart_${state.isp}.json` : `${base}sub.txt`;
+                    const uniUrl = state.hasSubTxtOnHost ? `${base}sub.txt` : FALLBACK_REMOTE_SUB;
+                    const iosUrl = state.hasSubTxtOnHost ? `${base}sub_ios.txt` : FALLBACK_REMOTE_SUB;
+                    return { smartUrl, uniUrl, iosUrl };
+                }
+                return {
+                    smartUrl: FALLBACK_REMOTE_SUB,
+                    uniUrl: FALLBACK_REMOTE_SUB,
+                    iosUrl: FALLBACK_REMOTE_SUB
+                };
+            }
+
+            function buildDeepLink(appName) {
+                const { smartUrl, uniUrl, iosUrl } = getSubscriptionUrls();
+                const ispTitle = ISP_FRAGMENTS[state.isp]?.title || 'Auto';
+                const profileName = encodeURIComponent(`Trey (${ispTitle})`);
+
+                if (appName === 'hiddify') {
+                    return `hiddify://import/${smartUrl}#Trey-${state.isp.toUpperCase()}`;
+                }
+                if (appName === 'v2rayng') {
+                    return `v2rayng://install-config?url=${encodeURIComponent(uniUrl)}#${profileName}`;
+                }
+                if (appName === 'v2box') {
+                    return `v2box://install-sub?url=${encodeURIComponent(iosUrl)}&name=${profileName}`;
+                }
+                if (appName === 'streisand') {
+                    return `streisand://import/${iosUrl}#Trey`;
+                }
+                return smartUrl;
+            }
+
+            function launchAppDeepLink(deepUrl) {
+                // همزمان کانفیگ‌های بهینه‌شده فعلی را هم در کلیپ‌بورد کپی می‌کنیم تا کاربر در صورت نیاز با Paste هم فوری وصل شود
+                if (state.servers.length > 0) {
+                    copyText(state.servers.map(formatUriForClient).join('\n'), '');
+                }
+                try {
+                    const a = document.createElement('a');
+                    a.href = deepUrl;
+                    a.style.display = 'none';
+                    document.body.appendChild(a);
+                    a.click();
+                    setTimeout(() => { try { document.body.removeChild(a); } catch (_) {} }, 400);
+                } catch (e) {
+                    try { window.location.assign(deepUrl); } catch (_) {}
+                }
+            }
+
+            function formatUriForClient(srv) {
+                if (state.targetApp === 'v2box') {
+                    return srv.uri_ios || srv.uri_win;
+                }
+                let uri = srv.uri_win || '';
+                if (srv.security === 'tls' && srv.network !== 'xhttp' && !uri.includes('fragment=') && (uri.startsWith('vless://') || uri.startsWith('trojan://'))) {
+                    const hashIdx = uri.indexOf('#');
+                    const fragParam = `fragment=${encodeURIComponent(ISP_FRAGMENTS[state.isp].frag)}`;
+                    if (hashIdx !== -1) {
+                        const pre = uri.substring(0, hashIdx);
+                        const post = uri.substring(hashIdx);
+                        uri = `${pre}${pre.includes('?') ? '&' : '?'}${fragParam}${post}`;
+                    } else {
+                        uri = `${uri}${uri.includes('?') ? '&' : '?'}${fragParam}`;
+                    }
+                }
+                return uri;
+            }
+
+            /* =====================================================================
+               دیکودر استاندارد Base64 با ترمیم Padding (رفع کرش atob در Safari iOS)
+               ===================================================================== */
+            function tryDecodeB64(str) {
+                if (!str) return '';
+                try {
+                    let clean = String(str).trim().replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
+                    const pad = clean.length % 4;
+                    if (pad === 1) return '';
+                    if (pad > 1) clean += '='.repeat(4 - pad);
+                    const bin = atob(clean);
+                    const bytes = new Uint8Array(bin.length);
+                    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+                    return new TextDecoder('utf-8', { fatal: false }).decode(bytes);
+                } catch (e) {
+                    return '';
+                }
+            }
+
+            function encodeB64Utf8(str) {
+                try {
+                    const bytes = new TextEncoder().encode(str);
+                    let bin = '';
+                    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+                    return btoa(bin);
+                } catch (e) {
+                    return '';
+                }
+            }
+
+            /* =====================================================================
+               پارسر کامل VLESS / Trojan / VMess در مرورگر
+               ===================================================================== */
+            function parseRawUriInBrowser(line, idx) {
+                try {
+                    if (line.startsWith('vmess://')) {
+                        const rawJson = tryDecodeB64(line.slice(8));
+                        if (!rawJson) return null;
+                        const data = JSON.parse(rawJson);
+                        const address = String(data.add || '').trim().toLowerCase();
+                        const port = Number(data.port || 443);
+                        const tls = String(data.tls || '').trim().toLowerCase();
+                        if (!address || address.length < 4 || address.endsWith('.ir') || address === '127.0.0.1' || tls !== 'tls') return null;
+                        if (!port || port < 1 || port > 65535) return null;
+
+                        let network = String(data.net || 'tcp').trim().toLowerCase();
+                        if (network === 'splithttp') network = 'xhttp';
+                        if (network === 'quic' || network === 'kcp') return null;
+
+                        const name = `Trey ${String(idx).padStart(2, '0')}`;
+                        data.ps = name;
+                        const rebuilt = 'vmess://' + encodeB64Utf8(JSON.stringify(data));
+                        if (!rebuilt || rebuilt === 'vmess://') return null;
+
+                        return {
+                            index: idx,
+                            name,
+                            protocol: 'vmess',
+                            network,
+                            security: 'tls',
+                            address,
+                            port,
+                            anti_dpi_label: 'VMess TLS',
+                            avg_ms: 0,
+                            speed_kbps: 0,
+                            priority_score: port === 443 ? 62 : 55,
+                            uri_win: rebuilt,
+                            uri_ios: rebuilt
+                        };
+                    }
+
+                    if (!line.startsWith('vless://') && !line.startsWith('trojan://')) return null;
+                    const proto = line.startsWith('vless://') ? 'vless' : 'trojan';
+                    let rest = line.slice(proto.length + 3);
+                    if (rest.includes('#')) rest = rest.split('#')[0];
+
+                    let query = '';
+                    const qIdx = rest.indexOf('?');
+                    if (qIdx !== -1) {
+                        query = rest.slice(qIdx + 1);
+                        rest = rest.slice(0, qIdx);
+                    }
+
+                    const atIdx = rest.lastIndexOf('@');
+                    if (atIdx === -1) return null;
+                    const hostPort = rest.slice(atIdx + 1).replace(/\/+$/, '');
+                    const urlObj = new URL('http://' + hostPort);
+                    const address = (urlObj.hostname || '').replace(/^\[|\]$/g, '').toLowerCase();
+                    const port = Number(urlObj.port || 443);
+
+                    if (!address || address.length < 4 || address.endsWith('.ir') || address === '127.0.0.1' || address === 'localhost') return null;
+                    if (!port || port < 1 || port > 65535) return null;
+
+                    const params = new URLSearchParams(query);
+                    const pbk = (params.get('pbk') || '').trim();
+                    const security = pbk ? 'reality' : (params.get('security') || (proto === 'trojan' ? 'tls' : 'none')).toLowerCase();
+                    if (security !== 'reality' && security !== 'tls') return null;
+
+                    let network = (params.get('type') || params.get('net') || 'tcp').toLowerCase();
+                    if (network === 'splithttp') network = 'xhttp';
+                    if (network === 'quic' || network === 'kcp' || network === 'mkcp') return null;
+
+                    let label = proto.toUpperCase();
+                    let score = 45;
+                    if (security === 'reality') {
+                        score = 92;
+                        label = network === 'xhttp' ? 'Reality XHTTP' : (network === 'grpc' ? 'Reality gRPC' : 'Reality Vision');
+                    } else if (network === 'xhttp') {
+                        score = 84;
+                        label = 'XHTTP TLS';
+                    } else {
+                        score = 68;
+                        label = `${proto.toUpperCase()} ${network.toUpperCase()}`;
+                    }
+                    if (port === 443) score += 6;
+
+                    const name = `Trey ${String(idx).padStart(2, '0')}`;
+                    const cleanBase = line.split('#')[0];
+                    const cleanUri = `${cleanBase}#${encodeURIComponent(name)}`;
+
+                    return {
+                        index: idx,
+                        name,
+                        protocol: proto,
+                        network,
+                        security,
+                        address,
+                        port,
+                        anti_dpi_label: label,
+                        avg_ms: 0,
+                        speed_kbps: 0,
+                        priority_score: score,
+                        uri_win: cleanUri,
+                        uri_ios: cleanUri
+                    };
+                } catch (e) {
+                    return null;
+                }
+            }
+
+            function rebuildNumberedUri(srv, newName) {
+                if (srv.protocol === 'vmess') {
+                    const dec = tryDecodeB64((srv.uri_win || '').slice(8));
+                    if (dec) {
+                        try {
+                            const obj = JSON.parse(dec);
+                            obj.ps = newName;
+                            const u = 'vmess://' + encodeB64Utf8(JSON.stringify(obj));
+                            return { uri_win: u, uri_ios: u };
+                        } catch (_) {}
+                    }
+                }
+                const bWin = (srv.uri_win || '').split('#')[0];
+                const bIos = (srv.uri_ios || srv.uri_win || '').split('#')[0];
+                return {
+                    uri_win: `${bWin}#${encodeURIComponent(newName)}`,
+                    uri_ios: `${bIos}#${encodeURIComponent(newName)}`
+                };
+            }
+
+            /* =====================================================================
+               بارگذاری سرورها (ابتدا بررسی فایل ابری گیت‌هاب و سپس پشتیبان مستقیم CDN)
+               ===================================================================== */
+            async function loadServers(forceLiveCdn = false) {
+                if (state.isBusy) return;
+                setBusy(true, 'در حال دریافت لیست سرورهای تست‌شده ابری...', 18);
+
+                try {
+                    // ۱. تلاش مجزا برای خواندن servers.json از مخزن گیت‌هاب شما
+                    if (!forceLiveCdn && isHttpEnvironment()) {
+                        try {
+                            const res = await fetchWithTimeout(`./servers.json?t=${Date.now()}`, 4500, { cache: 'no-store' });
+                            if (res.ok) {
+                                const data = await res.json();
+                                if (data && Array.isArray(data.servers) && data.servers.length > 0) {
+                                    state.servers = data.servers;
+                                    state.cloudVerified = true;
+                                    state.hasSubTxtOnHost = true;
+                                    state.updatedAt = data.updated_at || 'آنلاین';
+
+                                    // بررسی وجود فایل پروفایل هوشمند اپراتور فعلی روی هاست
+                                    try {
+                                        const checkSmart = await fetchWithTimeout(`./smart_${state.isp}.json?t=${Date.now()}`, 3000, { method: 'HEAD', cache: 'no-store' });
+                                        state.hasSmartJsonOnHost = checkSmart.ok;
+                                    } catch (_) {
+                                        state.hasSmartJsonOnHost = false;
+                                    }
+
+                                    updateDashboardUI();
+                                    setBusy(false);
+                                    return;
+                                }
+                            }
+                        } catch (_) {
+                            // اگر هنوز servers.json در مخزن ساخته نشده یا در محیط پیش‌نمایش هستیم، بدون خطا سراغ مخازن زنده CDN می‌رویم
+                        }
+                    }
+
+                    // ۲. دریافت مستقیم و ضد فیلتر از شبکه CDN در مرورگر گوشی
+                    setBusy(true, 'دریافت مستقیم مخازن ضد فیلتر از شبکه CDN...', 48);
+                    const collected = [];
+                    const seen = new Set();
+
+                    const results = await Promise.allSettled(
+                        LIVE_CDN_SOURCES.map(u =>
+                            fetchWithTimeout(u, 7000, { cache: 'no-store' }).then(r => (r.ok ? r.text() : ''))
+                        )
+                    );
+
+                    for (const r of results) {
+                        if (r.status !== 'fulfilled' || !r.value) continue;
+                        let txt = r.value.trim();
+                        if (!txt.includes('://')) {
+                            const dec = tryDecodeB64(txt);
+                            if (dec.includes('://')) txt = dec;
+                        }
+                        for (const line of txt.split(/\r?\n/)) {
+                            const trimmed = line.trim();
+                            if (!trimmed) continue;
+                            const p = parseRawUriInBrowser(trimmed, collected.length + 1);
+                            if (p) {
+                                const key = `${p.address}:${p.port}:${p.security}:${p.network}`;
+                                if (!seen.has(key)) {
+                                    seen.add(key);
+                                    collected.push(p);
+                                }
+                            }
+                        }
+                    }
+
+                    if (collected.length === 0) {
+                        toast('دریافت سرورها با محدودیت شبکه مواجه شد؛ دکمه دریافت لیست جدید را بزنید.', 'warning');
+                        return;
+                    }
+
+                    collected.sort((a, b) => b.priority_score - a.priority_score);
+                    state.servers = collected.slice(0, 36).map((s, i) => {
+                        const idx = i + 1;
+                        const name = `Trey ${String(idx).padStart(2, '0')}`;
+                        const rebuilt = rebuildNumberedUri(s, name);
+                        return { ...s, index: idx, name, ...rebuilt };
+                    });
+                    state.cloudVerified = false;
+                    state.hasSmartJsonOnHost = false;
+                    state.hasSubTxtOnHost = false;
+
+                    const now = new Date();
+                    state.updatedAt = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+                    updateDashboardUI();
+                    toast(`${state.servers.length} سرور تازه ضد فیلتر آماده شد.`, 'success');
+                } catch (err) {
+                    toast('خطا در برقراری ارتباط با شبکه؛ اینترنت خود را بررسی کنید.', 'error');
+                } finally {
+                    setBusy(false);
+                }
+            }
+
+            /* =====================================================================
+               تست پینگ زنده خط کاربر (ایرانسل / همراه اول / مخابرات) از داخل مرورگر
+               ===================================================================== */
+            async function probeSingleHostFromBrowser(address, port, timeoutMs = 2400) {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), timeoutMs);
+                const t0 = performance.now();
+                try {
+                    const hostFmt = address.includes(':') ? `[${address}]` : address;
+                    const target = port === 443 ? `https://${hostFmt}/` : `https://${hostFmt}:${port}/`;
+                    await fetch(target, { mode: 'no-cors', cache: 'no-store', signal: controller.signal });
+                    clearTimeout(timer);
+                    return Math.max(20, Math.round(performance.now() - t0));
+                } catch (err) {
+                    clearTimeout(timer);
+                    if (err && err.name === 'AbortError') return null;
+                    const elapsed = Math.round(performance.now() - t0);
+                    // رد کردن خطاهای آنی مسدودسازی پورت مرورگر (زیر ۱۴ میلی‌ثانیه) و پذیرش پاسخ واقعی هندشیک شبکه
+                    if (elapsed >= 14 && elapsed < timeoutMs - 100) {
+                        return elapsed;
+                    }
+                    return null;
+                }
+            }
+
+            async function runClientSideLivePing() {
+                if (state.isBusy || !state.servers.length) return;
+                setBusy(true, `در حال تست پینگ واقعی روی خط ${ISP_FRAGMENTS[state.isp].title}...`, 8);
+                document.getElementById('pingSpinIcon')?.classList.add('animate-spin');
+
+                try {
+                    const pool = state.servers.slice(0, 24);
+                    let done = 0;
+                    const alive = [];
+                    const unreachable = [];
+
+                    const batchSize = 6;
+                    for (let i = 0; i < pool.length; i += batchSize) {
+                        const slice = pool.slice(i, i + batchSize);
+                        await Promise.all(slice.map(async (srv) => {
+                            const ms = await probeSingleHostFromBrowser(srv.address, srv.port, 2400);
+                            done++;
+                            if (ms !== null) {
+                                alive.push({ ...srv, client_ms: ms, avg_ms: ms });
+                            } else {
+                                unreachable.push({ ...srv, client_ms: null });
+                            }
+                            const pct = Math.min(98, Math.round((done / pool.length) * 100));
+                            setBusy(true, `تست پینگ خط شما (${done}/${pool.length}) • پاسخگو: ${alive.length}`, pct);
+                        }));
+                    }
+
+                    alive.sort((a, b) => a.avg_ms - b.avg_ms);
+                    const rest = state.servers.slice(24);
+                    state.servers = [...alive, ...unreachable, ...rest].map((s, idx) => {
+                        const num = idx + 1;
+                        const name = `Trey ${String(num).padStart(2, '0')}`;
+                        const rebuilt = rebuildNumberedUri(s, name);
+                        return { ...s, index: num, name, ...rebuilt };
+                    });
+
+                    updateDashboardUI();
+                    if (alive.length > 0) {
+                        toast(`${alive.length} سرور روی خط شما پاسخ مستقیم داد و به صدر لیست منتقل شد!`, 'success');
+                    } else {
+                        toast('تست مستقیم مرورگر محدود شد؛ از گوی اتصال خودکار برای تست پینگ داخل اپ استفاده کنید.', 'warning');
+                    }
+                } finally {
+                    document.getElementById('pingSpinIcon')?.classList.remove('animate-spin');
+                    setBusy(false);
+                }
+            }
+
+            function setBusy(flag, label = '', pct = 0) {
+                state.isBusy = flag;
+                const orb = document.getElementById('powerOrb');
+                if (orb) {
+                    orb.classList.toggle('orb-scanning', flag);
+                    orb.classList.toggle('orb-ready', !flag);
+                }
+                const pBox = document.getElementById('progressBox');
+                if (pBox) pBox.classList.toggle('hidden', !flag);
+                if (flag) {
+                    document.getElementById('progressLabel').textContent = label;
+                    document.getElementById('progressPercent').textContent = `${pct}%`;
+                    document.getElementById('progressBar').style.width = `${pct}%`;
+                }
+            }
+
+            function formatSpeed(kbps) {
+                if (!kbps || kbps <= 0) return '';
+                return kbps >= 1024 ? `${(kbps / 1024).toFixed(1)} MB/s` : `${Math.round(kbps)} KB/s`;
+            }
+
+            function renderServers() {
+                const grid = document.getElementById('serversGrid');
+                if (!grid) return;
+                const list = state.servers.filter(s => {
+                    if (state.filter === 'reality') return s.security === 'reality';
+                    if (state.filter === 'xhttp') return s.network === 'xhttp';
+                    if (state.filter === 'tls') return s.security === 'tls' && s.network !== 'xhttp';
+                    return true;
+                });
+
+                if (!list.length) {
+                    grid.innerHTML = `
+                        <div class="col-span-full glass-3d rounded-3xl p-10 text-center space-y-3">
+                            <div class="w-12 h-12 mx-auto rounded-2xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 flex items-center justify-center font-cyber font-black">T</div>
+                            <h3 class="text-sm font-black text-white">${state.isBusy ? 'در حال دریافت سرورها...' : 'سروری در این دسته یافت نشد'}</h3>
+                            <p class="text-xs text-slate-400">فیلتر بالا را روی «همه سرورها» بگذارید یا دکمه «دریافت لیست جدید» را بزنید.</p>
+                        </div>`;
+                    return;
+                }
+
+                grid.innerHTML = list.map(s => {
+                    const spd = formatSpeed(s.speed_kbps);
+                    const pingBadge = s.avg_ms > 0
+                        ? `<span class="text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg ${s.client_ms ? 'bg-emerald-400 text-slate-950' : 'bg-emerald-500/15 text-emerald-300'} ltr">${s.avg_ms} ms</span>`
+                        : `<span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white/5 text-slate-300">آماده اتصال</span>`;
+
+                    return `
+                        <article class="server-card-3d glass-3d rounded-2xl p-4 flex flex-col justify-between gap-3.5">
+                            <div class="space-y-2.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-2.5 min-w-0">
+                                        <span class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-300 font-cyber font-black text-xs flex items-center justify-center shrink-0">${String(s.index).padStart(2, '0')}</span>
+                                        <div class="min-w-0">
+                                            <h3 class="text-sm font-black text-white truncate font-cyber">${esc(s.name)}</h3>
+                                            <span class="text-[10px] text-slate-400 block truncate ltr">${esc(s.address)}:${s.port}</span>
+                                        </div>
+                                    </div>
+                                    <span class="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-cyan-200 shrink-0">${esc(s.anti_dpi_label)}</span>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2 pt-1">
+                                    ${pingBadge}
+                                    ${spd ? `<span class="text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-300 ltr">${spd}</span>` : ''}
+                                    ${s.client_ms ? '<span class="text-[10px] px-2 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-bold">پاسخگو روی خط شما</span>' : ''}
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 pt-2.5 border-t border-white/10">
+                                <button data-act="copy" data-idx="${s.index}" class="flex-1 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition">کپی سریع کانفیگ</button>
+                                <button data-act="qr" data-idx="${s.index}" class="py-2 px-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 text-xs font-bold transition">QR</button>
+                            </div>
+                        </article>`;
+                }).join('');
+            }
+
+            function updateDashboardUI() {
+                const appTitles = { hiddify: 'Hiddify', v2rayng: 'v2rayNG', v2box: 'V2Box' };
+                document.getElementById('orbSubText').textContent = `ورود خودکار به ${appTitles[state.targetApp] || 'Hiddify'}`;
+
+                document.getElementById('statSourceMode').textContent = state.cloudVerified ? 'تست‌شده با Xray ابری' : 'مخزن زنده CDN';
+                document.getElementById('statReadyCount').textContent = state.servers.length;
+                document.getElementById('statLastSync').textContent = state.updatedAt;
+
+                const pings = state.servers.map(s => s.avg_ms).filter(x => x > 0);
+                document.getElementById('statBestPing').textContent = pings.length ? `${Math.min(...pings)} ms` : 'Auto';
+
+                document.getElementById('coreSubtitle').textContent =
+                    `بهینه برای ${ISP_FRAGMENTS[state.isp].title} • ${state.servers.length} سرور فعال`;
+
+                document.querySelectorAll('.isp-btn').forEach(b => {
+                    b.className = b.dataset.isp === state.isp
+                        ? 'isp-btn py-2 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950 shadow'
+                        : 'isp-btn py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white';
+                });
+
+                document.querySelectorAll('.app-btn').forEach(b => {
+                    b.className = b.dataset.app === state.targetApp
+                        ? 'app-btn py-2 rounded-xl text-xs font-extrabold bg-cyan-400 text-slate-950 shadow'
+                        : 'app-btn py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white';
+                });
+
+                renderServers();
+            }
+
+            function openMainSubModal() {
+                const { smartUrl, uniUrl, iosUrl } = getSubscriptionUrls();
+                const targetUrlForQr = state.targetApp === 'hiddify' ? smartUrl : (state.targetApp === 'v2box' ? iosUrl : uniUrl);
+
+                document.getElementById('smartUrlCode').textContent = smartUrl;
+                document.getElementById('uniUrlCode').textContent = state.targetApp === 'v2box' ? iosUrl : uniUrl;
+
+                document.getElementById('deepHiddifyBtn').href = buildDeepLink('hiddify');
+                document.getElementById('deepV2rayNgBtn').href = buildDeepLink('v2rayng');
+                document.getElementById('deepV2BoxBtn').href = buildDeepLink('v2box');
+                document.getElementById('deepStreisandBtn').href = buildDeepLink('streisand');
+
+                renderQrCode(document.getElementById('mainSubQrBox'), targetUrlForQr);
+                document.getElementById('subQrModal').classList.remove('hidden');
+            }
+
+            function initEvents() {
+                // کلیک روی گوی مرکزی: ارسال مستقیم پروفایل به اپ انتخابی + کپی خودکار پشتیبان در کلیپ‌بورد
+                document.getElementById('powerOrb').addEventListener('click', () => {
+                    const deepUrl = buildDeepLink(state.targetApp);
+                    toast(`در حال باز کردن ${state.targetApp.toUpperCase()} (کانفیگ‌ها در کلیپ‌بورد هم کپی شدند)...`, 'success');
+                    launchAppDeepLink(deepUrl);
+                });
+
+                document.getElementById('ispGroup').addEventListener('click', async (e) => {
+                    const b = e.target.closest('button[data-isp]'); if (!b) return;
+                    state.isp = b.dataset.isp;
+                    safeSet('trey_isp', state.isp);
+                    if (state.cloudVerified && isHttpEnvironment()) {
+                        try {
+                            const chk = await fetchWithTimeout(`./smart_${state.isp}.json?t=${Date.now()}`, 2500, { method: 'HEAD', cache: 'no-store' });
+                            state.hasSmartJsonOnHost = chk.ok;
+                        } catch (_) {
+                            state.hasSmartJsonOnHost = false;
+                        }
+                    }
+                    updateDashboardUI();
+                    toast(`تنظیمات ضد فیلتر برای «${ISP_FRAGMENTS[state.isp].title}» فعال شد.`, 'success');
+                });
+
+                document.getElementById('appTargetGroup').addEventListener('click', (e) => {
+                    const b = e.target.closest('button[data-app]'); if (!b) return;
+                    state.targetApp = b.dataset.app;
+                    safeSet('trey_app', state.targetApp);
+                    updateDashboardUI();
+                });
+
+                document.getElementById('livePingBtn').addEventListener('click', runClientSideLivePing);
+                document.getElementById('refreshCloudBtn').addEventListener('click', () => loadServers(false));
+                document.getElementById('openQrSubBtn').addEventListener('click', openMainSubModal);
+
+                // دکمه‌های دیپ‌لینک داخل مودال
+                ['deepHiddifyBtn', 'deepV2rayNgBtn', 'deepV2BoxBtn', 'deepStreisandBtn'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (!el) return;
+                    el.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        launchAppDeepLink(el.getAttribute('href'));
+                    });
+                });
+
+                document.getElementById('installPwaBtn').addEventListener('click', async () => {
+                    if (state.deferredInstallPrompt) {
+                        try {
+                            state.deferredInstallPrompt.prompt();
+                            await state.deferredInstallPrompt.userChoice;
+                        } catch (_) {}
+                        state.deferredInstallPrompt = null;
+                    } else {
+                        document.getElementById('pwaGuideModal').classList.remove('hidden');
+                    }
+                });
+
+                document.getElementById('copySubLinkQuickBtn').addEventListener('click', () => {
+                    const { smartUrl, uniUrl, iosUrl } = getSubscriptionUrls();
+                    const chosen = state.targetApp === 'hiddify' ? smartUrl : (state.targetApp === 'v2box' ? iosUrl : uniUrl);
+                    copyText(chosen, `لینک اشتراک زنده مخصوص ${state.targetApp} کپی شد!`);
+                });
+
+                document.getElementById('copyAllConfigsBtn').addEventListener('click', () => {
+                    if (!state.servers.length) return toast('لیست سرورها هنوز خالی است.', 'warning');
+                    const all = state.servers.map(formatUriForClient).join('\n');
+                    copyText(all, `${state.servers.length} کانفیگ بهینه‌شده در کلیپ‌بورد کپی شد!`);
+                });
+
+                document.getElementById('copySmartUrlBtn').addEventListener('click', () => {
+                    copyText(document.getElementById('smartUrlCode').textContent, 'لینک هوشمند Hiddify کپی شد!');
+                });
+                document.getElementById('copyUniUrlBtn').addEventListener('click', () => {
+                    copyText(document.getElementById('uniUrlCode').textContent, 'لینک اشتراک عمومی کپی شد!');
+                });
+
+                document.querySelectorAll('.filter-pill').forEach(btn => btn.addEventListener('click', () => {
+                    state.filter = btn.dataset.filter;
+                    document.querySelectorAll('.filter-pill').forEach(p => p.className = p === btn
+                        ? 'filter-pill px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950'
+                        : 'filter-pill px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/5 text-slate-300');
+                    renderServers();
+                }));
+
+                document.getElementById('serversGrid').addEventListener('click', (e) => {
+                    const btn = e.target.closest('button[data-act]'); if (!btn) return;
+                    const idx = Number(btn.dataset.idx);
+                    const srv = state.servers.find(x => x.index === idx); if (!srv) return;
+                    const uri = formatUriForClient(srv);
+
+                    if (btn.dataset.act === 'copy') {
+                        copyText(uri, `${srv.name} کپی شد.`);
+                    } else if (btn.dataset.act === 'qr') {
+                        state.activeServer = srv;
+                        document.getElementById('singleQrTitle').textContent = srv.name;
+                        document.getElementById('singleQrMeta').innerHTML = `
+                            <div>پروتکل: <strong class="text-emerald-300">${esc(srv.anti_dpi_label)}</strong></div>
+                            <div>پینگ: <strong class="font-mono ltr text-cyan-300">${srv.avg_ms ? srv.avg_ms + ' ms' : 'Auto'}</strong></div>`;
+                        renderQrCode(document.getElementById('singleQrBox'), uri);
+                        document.getElementById('singleQrModal').classList.remove('hidden');
+                    }
+                });
+
+                document.getElementById('singleModalCopyBtn').addEventListener('click', () => {
+                    if (state.activeServer) copyText(formatUriForClient(state.activeServer), `${state.activeServer.name} کپی شد.`);
+                });
+
+                document.querySelectorAll('button[data-close]').forEach(b =>
+                    b.addEventListener('click', () => document.getElementById(b.dataset.close).classList.add('hidden'))
+                );
+            }
+
+            window.addEventListener('DOMContentLoaded', () => {
+                setupDynamicPWA();
+                init3DEngine();
+                initEvents();
+                updateDashboardUI();
+                loadServers(false);
+            });
+        })();
+    </script>
+</body>
+</html>
