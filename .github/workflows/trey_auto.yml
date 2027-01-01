@@ -3,18 +3,28 @@ name: Trey 24/7 Cloud Scanner
 on:
   workflow_dispatch:
   schedule:
-    - cron: "15 * * * *"
+    - cron: "*/30 * * * *"
   push:
-    branches: ["main"]
-    paths: ["cloud_scanner.py", ".github/workflows/trey_auto.yml"]
+    branches:
+      - main
+    paths:
+      - "cloud_scanner.py"
+      - "index.html"
+      - ".github/workflows/trey_auto.yml"
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "trey-cloud-pages"
+  cancel-in-progress: false
 
 jobs:
   scan-and-publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -24,8 +34,32 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Run Trey Xray Cloud Scanner
+      - name: Run Trey Dual-Core Cloud Scanner (Xray + Sing-box)
         run: python3 cloud_scanner.py
 
-      - name: Commit and Publish Updated Servers
-        run: git config user.email "action@github.com" && git config user.name "Trey Cloud Bot" && (for f in servers.json sub.txt sub_ios.txt smart_*.json; do [ ! -f "$f" ] || git add "$f"; done) && (git diff --staged --quiet || (git commit -m "Auto-update verified Trey servers" && git pull --rebase -X theirs origin main && git push))
+      - name: Commit Verified Multi-Protocol Servers
+        run: |
+          touch .nojekyll
+          git config user.email "action@github.com"
+          git config user.name "Trey Cloud Bot"
+          for f in .nojekyll servers.json sub.txt sub_ios.txt sub_hiddify_*.txt; do
+            [ ! -f "$f" ] || git add "$f"
+          done
+          git diff --staged --quiet || (git commit -m "Auto-update verified Trey v7 servers" && git pull --rebase -X theirs origin main && git push)
+
+      - name: Upload Static Site Artifact for GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+
+  deploy-pages:
+    needs: scan-and-publish
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy Directly to GitHub Pages
+        id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
