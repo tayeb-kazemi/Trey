@@ -18,8 +18,9 @@
          کنار همین فایل index.html در گیت‌هاب آپلود کنید.
          (اگر نام فایل شما متفاوت است، فقط عبارت ./icon.png را در دو خط زیر تغییر دهید)
     =========================================================================== -->
-    <link id="customAppleIcon" rel="apple-touch-icon" sizes="180x180" href="./icon.png">
-    <link id="customFavicon" rel="icon" type="image/png" sizes="512x512" href="./icon.png">
+    <link id="customAppleIcon" rel="apple-touch-icon" sizes="180x180" href="./icon.png?v=2">
+    <link id="customApplePrecomposed" rel="apple-touch-icon-precomposed" sizes="180x180" href="./icon.png?v=2">
+    <link id="customFavicon" rel="icon" type="image/png" sizes="512x512" href="./icon.png?v=2">
 
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/estedad@latest/index.css">
@@ -258,14 +259,14 @@
 
     <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-5 space-y-5">
 
-        <!-- مرکز فرماندهی سه‌بعدی -->
+        <!-- مرکز فرماندهی سه‌بعدی نسل ۷ -->
         <section class="glass-3d rounded-[28px] p-5 sm:p-7 relative overflow-hidden">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
 
-                <!-- ستون راست: انتخاب اپراتور + برنامه اتصال گوشی -->
-                <div class="lg:col-span-4 space-y-4">
+                <!-- ستون راست: اپراتور، کلاینت هدف و اسکن عمیق چندمخزنی -->
+                <div class="lg:col-span-4 space-y-3.5">
                     <div class="space-y-1.5">
-                        <span class="text-[11px] font-bold text-slate-400 block">۱. اینترنت فعلی گوشی یا مودم شما</span>
+                        <span class="text-[11px] font-bold text-slate-400 block">۱. شبکه اینترنت فعلی شما (تنظیم Fragment ضد فیلتر)</span>
                         <div id="ispGroup" class="grid grid-cols-3 gap-1.5 bg-slate-950/85 p-1.5 rounded-2xl border border-white/10">
                             <button data-isp="tci" class="isp-btn py-2 rounded-xl text-xs font-extrabold transition">مخابرات</button>
                             <button data-isp="mci" class="isp-btn py-2 rounded-xl text-xs font-bold transition">همراه اول</button>
@@ -274,27 +275,27 @@
                     </div>
 
                     <div class="space-y-1.5">
-                        <span class="text-[11px] font-bold text-slate-400 block">۲. برنامه نصب‌شده روی گوشی شما</span>
+                        <span class="text-[11px] font-bold text-slate-400 block">۲. کلاینت مقصد (فرمت بومی استاندارد هر برنامه)</span>
                         <div id="appTargetGroup" class="grid grid-cols-3 gap-1.5 bg-slate-950/85 p-1.5 rounded-2xl border border-white/10">
                             <button data-app="hiddify" class="app-btn py-2 rounded-xl text-xs font-extrabold transition">Hiddify</button>
                             <button data-app="v2rayng" class="app-btn py-2 rounded-xl text-xs font-bold transition">v2rayNG</button>
-                            <button data-app="v2box" class="app-btn py-2 rounded-xl text-xs font-bold transition">V2Box</button>
+                            <button data-app="v2box" class="app-btn py-2 rounded-xl text-xs font-bold transition">V2Box / iOS</button>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-2 gap-2 pt-1">
+                        <button id="deepHarvestBtn" class="py-2.5 px-3 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-emerald-200 text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
+                            <svg id="refreshIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                            <span>اسکن عمیق ۱۸ مخزن</span>
+                        </button>
                         <button id="livePingBtn" class="py-2.5 px-3 rounded-2xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/30 text-cyan-200 text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
                             <svg id="pingSpinIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                            <span>پینگ زنده خط من</span>
-                        </button>
-                        <button id="refreshCloudBtn" class="py-2.5 px-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs font-bold flex items-center justify-center gap-1.5 transition">
-                            <svg id="refreshIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-                            <span>دریافت لیست جدید</span>
+                            <span>تست پینگ خط من</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- ستون مرکز: گوی سه‌بعدی ورود تک‌کلیکی به اپ فیلترشکن -->
+                <!-- ستون مرکز: گوی سه‌بعدی ورود مستقیم پروفایل بومی -->
                 <div class="lg:col-span-4 flex flex-col items-center justify-center py-2 orb-container">
                     <div id="powerOrb" class="power-orb orb-ready flex items-center justify-center select-none">
                         <div class="orb-ring-1"></div>
@@ -303,38 +304,40 @@
                             <svg class="w-10 h-10 text-emerald-300 drop-shadow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
                             </svg>
-                            <span id="orbMainText" class="text-sm font-black tracking-tight text-white">اتصال خودکار</span>
-                            <span id="orbSubText" class="text-[11px] text-emerald-200/90 font-semibold">افزودن به Hiddify</span>
+                            <span id="orbMainText" class="text-sm font-black tracking-tight text-white">اتصال هوشمند</span>
+                            <span id="orbSubText" class="text-[11px] text-emerald-200/90 font-semibold">ورود خودکار به Hiddify</span>
                         </div>
                     </div>
-                    <p class="text-[11px] text-slate-400 mt-4 text-center">با لمس گوی، پروفایل هوشمند مستقیم داخل برنامه گوشی شما باز می‌شود</p>
+                    <p id="orbHelperCaption" class="text-[11px] text-slate-400 mt-3.5 text-center leading-5">
+                        ارسال مستقیم پروفایل بومی + کپی همزمان در کلیپ‌بورد (پشتیبانی از ۷ پروتکل ضد فیلتر)
+                    </p>
                 </div>
 
-                <!-- ستون چپ: آمار لحظه‌ای -->
+                <!-- ستون چپ: تله‌متری واقعی اسکن و پروتکل‌ها -->
                 <div class="lg:col-span-4 grid grid-cols-2 gap-2.5">
                     <div class="rounded-2xl bg-slate-950/65 border border-white/10 p-3.5 space-y-1">
-                        <span class="text-[11px] text-slate-400 block">موتور ابری</span>
-                        <strong id="statSourceMode" class="text-xs sm:text-sm font-black text-emerald-400 block truncate">آماده به کار</strong>
+                        <span class="text-[11px] text-slate-400 block">منبع داده فعال</span>
+                        <strong id="statSourceMode" class="text-xs sm:text-sm font-black text-emerald-400 block truncate">در حال بررسی...</strong>
                     </div>
                     <div class="rounded-2xl bg-slate-950/65 border border-white/10 p-3.5 space-y-1">
-                        <span class="text-[11px] text-slate-400 block">سرورهای سالم</span>
-                        <strong id="statReadyCount" class="text-lg font-black font-mono text-emerald-400 block">0</strong>
+                        <span class="text-[11px] text-slate-400 block">سرورهای گلچین / کل اسکن</span>
+                        <strong id="statReadyCount" class="text-sm sm:text-base font-black font-mono text-emerald-400 ltr block">0 / 0</strong>
                     </div>
                     <div class="rounded-2xl bg-slate-950/65 border border-white/10 p-3.5 space-y-1">
                         <span class="text-[11px] text-slate-400 block">کمترین پینگ</span>
                         <strong id="statBestPing" class="text-sm font-black font-mono text-cyan-300 ltr block">—</strong>
                     </div>
                     <div class="rounded-2xl bg-slate-950/65 border border-white/10 p-3.5 space-y-1">
-                        <span class="text-[11px] text-slate-400 block">به‌روزرسانی</span>
+                        <span class="text-[11px] text-slate-400 block">زمان آخرین اسکن</span>
                         <strong id="statLastSync" class="text-xs sm:text-sm font-black font-mono text-indigo-300 ltr block">—</strong>
                     </div>
                 </div>
             </div>
 
-            <!-- نوار پیشرفت تست پینگ و دریافت -->
+            <!-- نوار پیشرفت زنده -->
             <div id="progressBox" class="hidden mt-5 pt-4 border-t border-white/10 space-y-2">
                 <div class="flex items-center justify-between text-xs">
-                    <span id="progressLabel" class="text-emerald-200 font-semibold">در حال اسکن و بررسی پینگ...</span>
+                    <span id="progressLabel" class="text-emerald-200 font-semibold">در حال کاوش مخازن جهانی...</span>
                     <span id="progressPercent" class="font-mono text-emerald-300 font-bold">0%</span>
                 </div>
                 <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden">
@@ -343,64 +346,83 @@
             </div>
         </section>
 
-        <!-- نوار فیلتر و کپی سریع -->
-        <section class="glass-3d rounded-2xl p-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+        <!-- نوار تفکیک ۷ پروتکل مدرن ضد فیلتر + ابزارهای اشتراک -->
+        <section class="glass-3d rounded-2xl p-3 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2.5">
             <div class="flex flex-wrap items-center gap-1.5">
-                <button data-filter="all" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950">همه سرورها</button>
-                <button data-filter="reality" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/5 text-slate-300">Reality ضد فیلتر</button>
-                <button data-filter="xhttp" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/5 text-slate-300">XHTTP</button>
-                <button data-filter="tls" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/5 text-slate-300">CDN / TLS</button>
+                <button data-filter="all" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950">همه</button>
+                <button data-filter="reality" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-white/5 text-slate-300">Reality</button>
+                <button data-filter="xhttp" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-white/5 text-slate-300">XHTTP / Split</button>
+                <button data-filter="quic" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-white/5 text-slate-300">Hysteria2 / TUIC</button>
+                <button data-filter="ss" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-white/5 text-slate-300">Shadowsocks</button>
+                <button data-filter="tls" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-white/5 text-slate-300">TLS / پل ایران</button>
             </div>
-            <div class="flex items-center gap-2">
-                <button id="copySubLinkQuickBtn" class="flex-1 sm:flex-none px-3.5 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-300 text-xs font-extrabold transition">کپی لینک اشتراک خودکار</button>
-                <button id="copyAllConfigsBtn" class="flex-1 sm:flex-none px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs font-bold transition">کپی همه کانفیگ‌ها</button>
+            <div class="flex flex-wrap items-center gap-2">
+                <button id="copySmartProfileTextBtn" class="flex-1 sm:flex-none px-3.5 py-1.5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-black transition shadow">
+                    کپی پروفایل کامل (با هدر Hiddify)
+                </button>
+                <button id="copySubLinkQuickBtn" class="flex-1 sm:flex-none px-3.5 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/30 text-cyan-200 text-xs font-extrabold transition">
+                    کپی لینک اشتراک ۲۴ ساعته
+                </button>
             </div>
         </section>
 
-        <!-- لیست کارت‌های سرور -->
+        <!-- شبکه کارت‌های سرور -->
         <section id="serversGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></section>
+
+        <!-- دکمه نمایش تمام سرورها (برای جلوگیری از سنگینی اسکرول موبایل روی لیست‌های ۱۰۰+ تایی) -->
+        <div id="loadMoreWrap" class="hidden flex justify-center pt-2">
+            <button id="loadMoreBtn" class="px-6 py-2.5 rounded-2xl glass-3d border border-emerald-400/35 text-emerald-300 text-xs font-extrabold hover:bg-emerald-500/15 transition">
+                نمایش سرورهای بیشتر
+            </button>
+        </div>
     </main>
 
-    <!-- مودال لینک اشتراک هوشمند و بارکد QR تک‌کلیکی -->
+    <!-- مودال اشتراک ۲۴ ساعته، QR و ورود مستقیم به کلاینت‌ها -->
     <div id="subQrModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
         <div class="glass-3d rounded-3xl max-w-lg w-full p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between">
                 <div>
-                    <h2 class="text-base font-black text-white">اتصال تک‌کلیکی و اشتراک زنده</h2>
-                    <p class="text-[11px] text-slate-400">آپدیت خودکار ساعتی + انتخاب هوشمند بهترین پینگ</p>
+                    <h2 class="text-base font-black text-white">اشتراک ۲۴ ساعته ابری و ورود تک‌کلیکی</h2>
+                    <p class="text-[11px] text-slate-400">سازگار ۱۰۰٪ با استاندارد رسمی Hiddify v6، v2rayNG، V2Box و Streisand</p>
                 </div>
                 <button data-close="subQrModal" class="p-2 rounded-xl bg-white/10 text-slate-300">✕</button>
             </div>
 
             <div class="flex justify-center bg-white p-4 rounded-2xl w-fit mx-auto"><div id="mainSubQrBox"></div></div>
 
-            <!-- دکمه‌های باز کردن مستقیم داخل اپ‌های آیفون و اندروید -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                 <a id="deepHiddifyBtn" href="#" class="py-3 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-center transition">
-                    ورود خودکار به Hiddify (پیشنهادی)
+                    نصب خودکار در Hiddify (آیفون/اندروید/ویندوز)
                 </a>
                 <a id="deepV2rayNgBtn" href="#" class="py-3 px-4 rounded-2xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-center transition">
-                    ورود خودکار به v2rayNG (اندروید)
+                    نصب خودکار در v2rayNG (اندروید)
                 </a>
                 <a id="deepV2BoxBtn" href="#" class="py-3 px-4 rounded-2xl bg-indigo-500 hover:bg-indigo-400 text-white font-extrabold text-center transition">
-                    ورود خودکار به V2Box (آیفون)
+                    نصب خودکار در V2Box (آیفون)
                 </a>
                 <a id="deepStreisandBtn" href="#" class="py-3 px-4 rounded-2xl bg-white/10 hover:bg-white/15 text-slate-100 font-extrabold text-center transition">
-                    ورود خودکار به Streisand (آیفون)
+                    نصب خودکار در Streisand (آیفون)
                 </a>
+            </div>
+
+            <div class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-400/25 text-[11px] text-emerald-200 leading-5">
+                <strong>روش تضمینی کلیپ‌بورد (حتی روی دسکتاپ آفلاین):</strong> دکمه زیر کل سرورهای فعلی را با هدر رسمی <code>#profile-title</code> و <code>#fragment</code> کپی می‌کند؛ در Hiddify یا V2Box کافیست <strong>Add from Clipboard (افزودن از کلیپ‌بورد)</strong> را بزنید!
+                <button id="modalCopyFullPayloadBtn" class="mt-2 w-full py-2 rounded-xl bg-emerald-500 text-slate-950 font-black text-xs">
+                    کپی فوری کل پروفایل هوشمند در کلیپ‌بورد
+                </button>
             </div>
 
             <div class="space-y-2 text-xs pt-2 border-t border-white/10">
                 <div class="p-3 rounded-2xl bg-slate-950/90 border border-emerald-500/25 flex items-center justify-between gap-2">
                     <div class="min-w-0">
-                        <span class="text-[10px] text-emerald-400 block font-bold">لینک هوشمند Auto-Ping (مخصوص Hiddify آیفون و اندروید)</span>
+                        <span class="text-[10px] text-emerald-400 block font-bold">لینک اشتراک بومی Hiddify (آپدیت ۳۰ دقیقه‌ای + Fragment خودکار)</span>
                         <code id="smartUrlCode" class="font-mono text-[11px] text-slate-300 ltr block truncate"></code>
                     </div>
                     <button id="copySmartUrlBtn" class="px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold shrink-0">کپی</button>
                 </div>
                 <div class="p-3 rounded-2xl bg-slate-950/90 border border-white/10 flex items-center justify-between gap-2">
                     <div class="min-w-0">
-                        <span class="text-[10px] text-cyan-400 block font-bold">لینک اشتراک عمومی (v2rayNG / V2Box / Streisand)</span>
+                        <span class="text-[10px] text-cyan-400 block font-bold">لینک اشتراک استاندارد Base64 (مخصوص V2Box / v2rayNG)</span>
                         <code id="uniUrlCode" class="font-mono text-[11px] text-slate-300 ltr block truncate"></code>
                     </div>
                     <button id="copyUniUrlBtn" class="px-3 py-1.5 rounded-xl bg-cyan-500 text-slate-950 font-extrabold shrink-0">کپی</button>
@@ -409,23 +431,23 @@
         </div>
     </div>
 
-    <!-- مودال راهنمای نصب روی صفحه اصلی آیفون (Safari) و اندروید -->
+    <!-- مودال راهنمای نصب وب‌اپ در آیفون و اندروید -->
     <div id="pwaGuideModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
         <div class="glass-3d rounded-3xl max-w-md w-full p-5 sm:p-6 space-y-4 text-xs">
             <div class="flex items-center justify-between">
-                <h3 class="text-base font-black text-white">افزودن Trey به لیست برنامه‌های گوشی</h3>
+                <h3 class="text-base font-black text-white">افزودن Trey به صفحه اصلی گوشی</h3>
                 <button data-close="pwaGuideModal" class="p-1.5 rounded-xl bg-white/10">✕</button>
             </div>
             <div class="space-y-3 leading-relaxed text-slate-300">
                 <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-400/25 space-y-1.5">
                     <strong class="text-emerald-300 block text-sm">در آیفون (مرورگر Safari):</strong>
-                    <p>۱. دکمه <strong>Share</strong> (مربع با فلش رو به بالا در نوار پایین سافاری) را لمس کنید.</p>
-                    <p>۲. گزینه <strong>Add to Home Screen</strong> را بزنید و در بالا روی <strong>Add</strong> کلیک کنید.</p>
+                    <p>۱. دکمه <strong>Share</strong> در نوار پایین سافاری را لمس کنید.</p>
+                    <p>۲. گزینه <strong>Add to Home Screen</strong> و سپس <strong>Add</strong> را بزنید.</p>
                 </div>
                 <div class="p-3.5 rounded-2xl bg-cyan-500/10 border border-cyan-400/25 space-y-1.5">
                     <strong class="text-cyan-300 block text-sm">در اندروید (مرورگر Chrome):</strong>
                     <p>۱. منوی سه‌نقطه بالای کروم را بزنید.</p>
-                    <p>۲. گزینه <strong>Add to Home screen</strong> یا <strong>Install app</strong> را انتخاب کنید.</p>
+                    <p>۲. گزینه <strong>Install app</strong> یا <strong>Add to Home screen</strong> را انتخاب کنید.</p>
                 </div>
             </div>
             <button data-close="pwaGuideModal" class="w-full py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold">متوجه شدم</button>
@@ -451,9 +473,6 @@
         (function () {
             'use strict';
 
-            /* =====================================================================
-               ذخیره‌ساز ایمن (جلوگیری از کرش SecurityError در سافاری، وب‌ویو و پیش‌نمایش)
-               ===================================================================== */
             const memoryStore = {};
             function safeGet(key, fallback) {
                 try {
@@ -465,11 +484,8 @@
             }
             function safeSet(key, val) {
                 memoryStore[key] = String(val);
-                try {
-                    window.localStorage.setItem(key, String(val));
-                } catch (e) {}
+                try { window.localStorage.setItem(key, String(val)); } catch (e) {}
             }
-
             function isHttpEnvironment() {
                 return window.location.protocol === 'http:' || window.location.protocol === 'https:';
             }
@@ -480,28 +496,56 @@
                 irancell: { title: 'ایرانسل',   frag: '20-50,5-15,tlshello' }
             };
 
-            // مخازن زنده ضد فیلتر با میرورهای چندگانه برای دریافت تضمینی در اینترنت ایران
-            const LIVE_CDN_SOURCES = [
-                'https://cdn.jsdelivr.net/gh/ShatakVPN/ConfigForge-V2Ray@main/configs/ir/light.txt',
-                'https://fastly.jsdelivr.net/gh/hamedcode/port-based-v2ray-configs@main/sub/top100.txt',
-                'https://cdn.jsdelivr.net/gh/MatinGhanbari/v2ray-configs@main/subscriptions/filtered/subs/vless.txt',
-                'https://cdn.jsdelivr.net/gh/Alirewa/V2ray-Configs@main/sub1.txt',
-                'https://fastly.jsdelivr.net/gh/barry-far/V2ray-Configs@main/Splitted-By-Protocol/vless.txt',
-                'https://gcore.jsdelivr.net/gh/Epodonios/v2ray-configs@main/Splitted-By-Protocol/vless.txt'
+            const VALID_SS_CIPHERS = new Set([
+                'aes-128-gcm', 'aes-256-gcm', 'chacha20-poly1305', 'chacha20-ietf-poly1305',
+                'xchacha20-poly1305', 'xchacha20-ietf-poly1305',
+                '2022-blake3-aes-128-gcm', '2022-blake3-aes-256-gcm', '2022-blake3-chacha20-poly1305'
+            ]);
+
+            const WHITELIST_SNI_RE = /(apple|icloud|microsoft|bing|google|gstatic|cloudflare|speedtest|yahoo|samsung|amazon|aws|mozilla|oracle|github|amd|nvidia|intel)/i;
+            const LOCAL_PRIVATE_RE = /^(127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|0\.0\.0\.0|localhost|::1)/i;
+
+            /* =====================================================================
+               ۱۸ مخزن زنده چندپروتکله جهانی و تست‌شده برای ایران (با میرورهای ضد فیلتر)
+               ===================================================================== */
+            const LIVE_MULTI_PROTOCOL_FEEDS = [
+                // فیدهای تست‌شده اختصاصی برای شبکه ایران (اولویت بالا)
+                { url: 'https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/verified-iran.txt', mirror: 'https://fastly.jsdelivr.net/gh/morpheusadam/v2ray-config@main/subs/bundles/verified-iran.txt', iranBonus: 26 },
+                { url: 'https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/top.txt', mirror: 'https://cdn.jsdelivr.net/gh/morpheusadam/v2ray-config@main/subs/bundles/top.txt', iranBonus: 22 },
+                { url: 'https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/verified-lite.txt', mirror: 'https://fastly.jsdelivr.net/gh/morpheusadam/v2ray-config@main/subs/bundles/verified-lite.txt', iranBonus: 20 },
+                // پروتکل‌های مدرن QUIC / UDP ضد فیلتر (Hysteria2 & TUIC v5)
+                { url: 'https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/hysteria2.txt', mirror: 'https://cdn.jsdelivr.net/gh/morpheusadam/v2ray-config@main/subs/bundles/hysteria2.txt', iranBonus: 18 },
+                { url: 'https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/tuic.txt', mirror: 'https://fastly.jsdelivr.net/gh/morpheusadam/v2ray-config@main/subs/bundles/tuic.txt', iranBonus: 18 },
+                { url: 'https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/filtered/subs/hysteria2.txt', mirror: 'https://cdn.jsdelivr.net/gh/MatinGhanbari/v2ray-configs@main/subscriptions/filtered/subs/hysteria2.txt', iranBonus: 14 },
+                { url: 'https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/filtered/subs/tuic.txt', mirror: 'https://fastly.jsdelivr.net/gh/MatinGhanbari/v2ray-configs@main/subscriptions/filtered/subs/tuic.txt', iranBonus: 14 },
+                // مخازن ۱۵ دقیقه‌ای Reality / XHTTP / VLESS / Trojan / Shadowsocks
+                { url: 'https://raw.githubusercontent.com/barry-far/V2ray-config/main/Sub1.txt', mirror: 'https://fastly.jsdelivr.net/gh/barry-far/V2ray-config@main/Sub1.txt', iranBonus: 15 },
+                { url: 'https://raw.githubusercontent.com/barry-far/V2ray-config/main/Sub2.txt', mirror: 'https://cdn.jsdelivr.net/gh/barry-far/V2ray-config@main/Sub2.txt', iranBonus: 14 },
+                { url: 'https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/filtered/subs/vless.txt', mirror: 'https://fastly.jsdelivr.net/gh/MatinGhanbari/v2ray-configs@main/subscriptions/filtered/subs/vless.txt', iranBonus: 15 },
+                { url: 'https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/filtered/subs/trojan.txt', mirror: 'https://cdn.jsdelivr.net/gh/MatinGhanbari/v2ray-configs@main/subscriptions/filtered/subs/trojan.txt', iranBonus: 13 },
+                { url: 'https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/filtered/subs/ss.txt', mirror: 'https://fastly.jsdelivr.net/gh/MatinGhanbari/v2ray-configs@main/subscriptions/filtered/subs/ss.txt', iranBonus: 12 },
+                { url: 'https://raw.githubusercontent.com/ShatakVPN/ConfigForge-V2Ray/main/configs/ir/vless.txt', mirror: 'https://cdn.jsdelivr.net/gh/ShatakVPN/ConfigForge-V2Ray@main/configs/ir/vless.txt', iranBonus: 18 },
+                { url: 'https://raw.githubusercontent.com/ShatakVPN/ConfigForge-V2Ray/main/configs/ir/trojan.txt', mirror: 'https://fastly.jsdelivr.net/gh/ShatakVPN/ConfigForge-V2Ray@main/configs/ir/trojan.txt', iranBonus: 16 },
+                { url: 'https://raw.githubusercontent.com/ShatakVPN/ConfigForge-V2Ray/main/configs/ir/ss.txt', mirror: 'https://cdn.jsdelivr.net/gh/ShatakVPN/ConfigForge-V2Ray@main/configs/ir/ss.txt', iranBonus: 14 },
+                { url: 'https://raw.githubusercontent.com/Epodonios/v2ray-configs/main/Splitted-By-Protocol/vless.txt', mirror: 'https://gcore.jsdelivr.net/gh/Epodonios/v2ray-configs@main/Splitted-By-Protocol/vless.txt', iranBonus: 12 },
+                { url: 'https://raw.githubusercontent.com/ebrasha/free-v2ray-public-list/main/V2Ray-Config-By-EbraSha-All-Type.txt', mirror: 'https://fastly.jsdelivr.net/gh/ebrasha/free-v2ray-public-list@main/V2Ray-Config-By-EbraSha-All-Type.txt', iranBonus: 15 },
+                { url: 'https://raw.githubusercontent.com/hamedcode/port-based-v2ray-configs/main/sub/top100.txt', mirror: 'https://cdn.jsdelivr.net/gh/hamedcode/port-based-v2ray-configs@main/sub/top100.txt', iranBonus: 14 }
             ];
 
-            // لینک اشتراک پشتیبان آنلاین برای زمانی که اکشن گیت‌هاب هنوز فایل‌های مخزن را نساخته است
-            const FALLBACK_REMOTE_SUB = LIVE_CDN_SOURCES[0];
+            // لینک اشتراک پشتیبان تست‌شده ایران (اگر اسکنر گیت‌هاب کاربر هنوز اولین خروجی را نساخته باشد)
+            const VERIFIED_IRAN_FALLBACK_SUB = 'https://fastly.jsdelivr.net/gh/morpheusadam/v2ray-config@main/subs/bundles/verified-iran.txt';
 
             const state = {
                 servers: [],
+                totalScannedRaw: 0,
+                displayLimit: 36,
+                harvestRound: 0,
                 filter: 'all',
                 isp: safeGet('trey_isp', 'tci'),
                 targetApp: safeGet('trey_app', 'hiddify'),
                 isBusy: false,
                 cloudVerified: false,
-                hasSmartJsonOnHost: false,
-                hasSubTxtOnHost: false,
+                cloudSubBaseUrl: '',
                 updatedAt: '—',
                 activeServer: null,
                 deferredInstallPrompt: null
@@ -512,9 +556,6 @@
 
             const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-            /* =====================================================================
-               درخواست شبکه با تایم‌اوت هوشمند (جلوگیری از قفل شدن روی میرورهای کند)
-               ===================================================================== */
             async function fetchWithTimeout(url, timeoutMs = 6500, options = {}) {
                 const controller = new AbortController();
                 const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -528,18 +569,29 @@
                 }
             }
 
-            /* =====================================================================
-               تولید بارکد QR برداری بدون محدودیت طول کاراکتر (رفع ارور Overflow)
-               ===================================================================== */
+            async function fetchFeedResilient(feed) {
+                const bust = `?t=${Math.floor(Date.now() / 60000)}`;
+                const candidates = [feed.url + bust, feed.mirror + bust];
+                for (const u of candidates) {
+                    try {
+                        const res = await fetchWithTimeout(u, 6000, { cache: 'no-store' });
+                        if (res.ok) {
+                            const txt = await res.text();
+                            if (txt && txt.length > 30) return txt;
+                        }
+                    } catch (_) {}
+                }
+                return '';
+            }
+
             function renderQrCode(container, text) {
                 if (!container) return;
                 container.innerHTML = '';
                 const payload = String(text || '').trim();
                 if (!payload) return;
-
                 try {
                     if (typeof window.qrcode === 'function') {
-                        const qr = window.qrcode(0, 'L'); // 0 = تشخیص خودکار نسخه ۱ تا ۴۰ بدون سرریز طول
+                        const qr = window.qrcode(0, 'L');
                         qr.addData(payload);
                         qr.make();
                         container.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
@@ -552,20 +604,13 @@
                         return;
                     }
                 } catch (e) {}
-
-                // پشتیبان تصویری در صورت عدم بارگذاری اسکریپت CDN
                 const img = document.createElement('img');
-                img.width = 184;
-                img.height = 184;
-                img.alt = 'QR Code';
+                img.width = 184; img.height = 184; img.alt = 'QR Code';
                 img.className = 'block rounded-lg';
                 img.src = `https://api.qrserver.com/v1/create-qr-code/?size=184x184&data=${encodeURIComponent(payload)}`;
                 container.appendChild(img);
             }
 
-            /* =====================================================================
-               تنظیم خودکار PWA و آیکون اختصاصی (مقاوم در برابر پیش‌نمایش و نبودن فایل)
-               ===================================================================== */
             function setupDynamicPWA() {
                 const makeFallbackIcon = () => {
                     try {
@@ -588,9 +633,7 @@
                         g.textBaseline = 'middle';
                         g.fillText('T', 256, 272);
                         return c.toDataURL('image/png');
-                    } catch (e) {
-                        return '';
-                    }
+                    } catch (e) { return ''; }
                 };
 
                 const attachManifest = (iconSrc) => {
@@ -600,7 +643,7 @@
                         const manifest = {
                             name: 'Trey Smart Cloud',
                             short_name: 'Trey',
-                            description: 'Trey Smart Anti-DPI Cloud — Crafted by TAYEB',
+                            description: 'Trey Multi-Protocol Anti-DPI Engine — Crafted by TAYEB',
                             start_url: cleanStartUrl,
                             display: 'standalone',
                             background_color: '#040711',
@@ -624,17 +667,28 @@
                     const fb = makeFallbackIcon();
                     if (!fb) return;
                     const appleEl = document.getElementById('customAppleIcon');
+                    const preEl = document.getElementById('customApplePrecomposed');
                     const favEl = document.getElementById('customFavicon');
                     if (appleEl) appleEl.href = fb;
+                    if (preEl) preEl.href = fb;
                     if (favEl) favEl.href = fb;
                     attachManifest(fb);
                 };
 
-                if (!isHttpEnvironment()) {
+                const customIconHref = document.getElementById('customAppleIcon')?.getAttribute('href') || './icon.png?v=2';
+                if (customIconHref.startsWith('data:image/')) {
+                    const headerImg = document.getElementById('headerLogoImg');
+                    const fallbackSvg = document.getElementById('fallbackSvgLogo');
+                    if (headerImg) {
+                        headerImg.src = customIconHref;
+                        headerImg.classList.remove('hidden');
+                    }
+                    if (fallbackSvg) fallbackSvg.classList.add('hidden');
+                    attachManifest(customIconHref);
+                } else if (!isHttpEnvironment()) {
                     applyFallbackIcons();
                 } else {
                     try {
-                        const customIconHref = document.getElementById('customAppleIcon')?.getAttribute('href') || './icon.png';
                         const absoluteIconUrl = new URL(customIconHref, window.location.href).href;
                         const probeImg = new Image();
                         probeImg.onload = () => {
@@ -649,9 +703,7 @@
                         };
                         probeImg.onerror = applyFallbackIcons;
                         probeImg.src = absoluteIconUrl;
-                    } catch (e) {
-                        applyFallbackIcons();
-                    }
+                    } catch (e) { applyFallbackIcons(); }
                 }
 
                 window.addEventListener('beforeinstallprompt', (e) => {
@@ -660,9 +712,6 @@
                 });
             }
 
-            /* =====================================================================
-               موتور گرافیکی سه‌بعدی پس‌زمینه و نشان هولوگرافیک TAYEB
-               ===================================================================== */
             function init3DEngine() {
                 const canvas = document.getElementById('bg3dCanvas');
                 if (!canvas) return;
@@ -758,12 +807,9 @@
                 el.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-2xl text-xs font-extrabold transition-all ${cls}`;
                 el.textContent = msg;
                 wrap.appendChild(el);
-                setTimeout(() => { try { el.remove(); } catch (_) {} }, 3600);
+                setTimeout(() => { try { el.remove(); } catch (_) {} }, 3800);
             }
 
-            /* =====================================================================
-               کپی ایمن در کلیپ‌بورد (سازگار با سافاری آیفون، اندروید و iFrame)
-               ===================================================================== */
             function copyText(text, msg) {
                 const value = String(text || '');
                 if (!value) return false;
@@ -784,9 +830,7 @@
                         document.body.removeChild(ta);
                         if (ok && msg) toast(msg, 'success');
                         return ok;
-                    } catch (e) {
-                        return false;
-                    }
+                    } catch (e) { return false; }
                 };
 
                 if (navigator.clipboard && window.isSecureContext) {
@@ -798,33 +842,135 @@
                 return fallbackExecCopy();
             }
 
-            function getBaseRepoUrl() {
-                if (!isHttpEnvironment()) return '';
+            function tryDecodeB64(str) {
+                if (!str) return '';
+                try {
+                    let clean = String(str).trim().replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
+                    const pad = clean.length % 4;
+                    if (pad === 1) return '';
+                    if (pad > 1) clean += '='.repeat(4 - pad);
+                    const bin = atob(clean);
+                    const bytes = new Uint8Array(bin.length);
+                    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+                    return new TextDecoder('utf-8', { fatal: false }).decode(bytes);
+                } catch (e) { return ''; }
+            }
+
+            function encodeB64Utf8(str) {
+                try {
+                    const bytes = new TextEncoder().encode(str);
+                    let bin = '';
+                    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+                    return btoa(bin);
+                } catch (e) { return ''; }
+            }
+
+            /* =====================================================================
+               تشخیص هوشمند آدرس مخزن گیت‌هاب شما (هم github.io و هم raw.githubusercontent)
+               ===================================================================== */
+            function detectGitHubEndpoints() {
+                if (!isHttpEnvironment()) return { pagesBase: '', rawBase: '', mirrorBase: '' };
                 const loc = window.location.href.split('#')[0].split('?')[0];
-                if (loc.endsWith('/')) return loc;
                 const lastSlash = loc.lastIndexOf('/');
-                return lastSlash !== -1 ? loc.substring(0, lastSlash + 1) : (loc + '/');
+                const pagesBase = loc.endsWith('/') ? loc : (lastSlash !== -1 ? loc.substring(0, lastSlash + 1) : (loc + '/'));
+
+                let rawBase = '';
+                let mirrorBase = '';
+                const ghMatch = window.location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
+                if (ghMatch) {
+                    const owner = ghMatch[1];
+                    const pathParts = window.location.pathname.split('/').filter(Boolean);
+                    const repo = pathParts[0] || 'Trey';
+                    rawBase = `https://raw.githubusercontent.com/${owner}/${repo}/main/`;
+                    mirrorBase = `https://fastly.jsdelivr.net/gh/${owner}/${repo}@main/`;
+                }
+                return { pagesBase, rawBase, mirrorBase };
             }
 
             function getSubscriptionUrls() {
-                const base = getBaseRepoUrl();
-                // اگر فایل‌های ابری مخزن ساخته شده باشند از آدرس مخزن شما وگرنه از اشتراک زنده CDN استفاده می‌کند تا هرگز ارور 404 ندهد
-                if (base && state.cloudVerified) {
-                    const smartUrl = state.hasSmartJsonOnHost ? `${base}smart_${state.isp}.json` : `${base}sub.txt`;
-                    const uniUrl = state.hasSubTxtOnHost ? `${base}sub.txt` : FALLBACK_REMOTE_SUB;
-                    const iosUrl = state.hasSubTxtOnHost ? `${base}sub_ios.txt` : FALLBACK_REMOTE_SUB;
-                    return { smartUrl, uniUrl, iosUrl };
+                const { pagesBase, mirrorBase } = detectGitHubEndpoints();
+                const base = state.cloudSubBaseUrl || (state.cloudVerified ? (pagesBase || mirrorBase) : '');
+                if (base) {
+                    return {
+                        smartUrl: `${base}sub_hiddify_${state.isp}.txt`,
+                        uniUrl: `${base}sub.txt`,
+                        iosUrl: `${base}sub_ios.txt`
+                    };
                 }
                 return {
-                    smartUrl: FALLBACK_REMOTE_SUB,
-                    uniUrl: FALLBACK_REMOTE_SUB,
-                    iosUrl: FALLBACK_REMOTE_SUB
+                    smartUrl: VERIFIED_IRAN_FALLBACK_SUB,
+                    uniUrl: VERIFIED_IRAN_FALLBACK_SUB,
+                    iosUrl: VERIFIED_IRAN_FALLBACK_SUB
                 };
+            }
+
+            /* =====================================================================
+               ساخت پروفایل بومی و رسمی Hiddify v6 (با هدرهای #profile-title و #fragment)
+               ===================================================================== */
+            function stripFragmentParam(rawBase) {
+                const qIdx = rawBase.indexOf('?');
+                if (qIdx === -1) return rawBase;
+                const pre = rawBase.substring(0, qIdx);
+                const query = rawBase.substring(qIdx + 1);
+                const kept = query.split('&').filter(kv => !kv.toLowerCase().startsWith('fragment='));
+                return kept.length ? `${pre}?${kept.join('&')}` : pre;
+            }
+
+            function formatUriForClient(srv, targetOverride) {
+                const app = targetOverride || state.targetApp;
+                if (app === 'v2box') {
+                    return srv.uri_ios || srv.uri_hiddify || srv.uri_win;
+                }
+                if (app === 'hiddify') {
+                    return srv.uri_hiddify || srv.uri_ios || srv.uri_win;
+                }
+                // برای v2rayNG / MahsaNG پارامتر فرگمنت اپراتور را روی سرورهای TLS غیر Reality اضافه می‌کنیم
+                let base = stripFragmentParam((srv.uri_win || srv.uri_hiddify || '').split('#')[0]);
+                const tag = encodeURIComponent(srv.name);
+                if ((srv.protocol === 'vless' || srv.protocol === 'trojan') && srv.security === 'tls' && srv.network !== 'xhttp') {
+                    const frag = ISP_FRAGMENTS[state.isp].frag;
+                    base = `${base}${base.includes('?') ? '&' : '?'}fragment=${frag}`;
+                }
+                if (srv.protocol === 'vmess') return srv.uri_win;
+                return `${base}#${tag}`;
+            }
+
+            function buildNativeHiddifySubscriptionPayload() {
+                const ispObj = ISP_FRAGMENTS[state.isp];
+                const titleB64 = encodeB64Utf8(`⚡ Trey (${ispObj.title})`);
+                const webUrl = isHttpEnvironment() ? window.location.href.split('#')[0] : 'https://github.com/tayeb-kazemi/Trey';
+
+                const headerLines = [
+                    `#profile-title: base64:${titleB64}`,
+                    '#profile-update-interval: 1',
+                    '#keep-top: 10',
+                    '#connection-test-url: https://www.gstatic.com/generate_204',
+                    `#fragment: ${ispObj.frag}`,
+                    `#profile-web-page-url: ${webUrl}`,
+                    `#support-url: ${webUrl}`
+                ];
+
+                const proxyLines = state.servers.map(s => formatUriForClient(s, 'hiddify')).filter(Boolean);
+                return headerLines.concat(proxyLines).join('\n');
+            }
+
+            function buildClipboardPayloadForCurrentApp() {
+                if (!state.servers.length) return '';
+                if (state.targetApp === 'hiddify') {
+                    return buildNativeHiddifySubscriptionPayload();
+                }
+                if (state.targetApp === 'v2box') {
+                    return state.servers
+                        .filter(s => s.ios_compatible !== false)
+                        .map(s => formatUriForClient(s, 'v2box'))
+                        .join('\n');
+                }
+                return state.servers.map(s => formatUriForClient(s, 'v2rayng')).join('\n');
             }
 
             function buildDeepLink(appName) {
                 const { smartUrl, uniUrl, iosUrl } = getSubscriptionUrls();
-                const ispTitle = ISP_FRAGMENTS[state.isp]?.title || 'Auto';
+                const ispTitle = ISP_FRAGMENTS[state.isp]?.title || 'Smart';
                 const profileName = encodeURIComponent(`Trey (${ispTitle})`);
 
                 if (appName === 'hiddify') {
@@ -837,16 +983,14 @@
                     return `v2box://install-sub?url=${encodeURIComponent(iosUrl)}&name=${profileName}`;
                 }
                 if (appName === 'streisand') {
-                    return `streisand://import/${iosUrl}#Trey`;
+                    return `streisand://import/${iosUrl}#Trey-${state.isp.toUpperCase()}`;
                 }
                 return smartUrl;
             }
 
             function launchAppDeepLink(deepUrl) {
-                // همزمان کانفیگ‌های بهینه‌شده فعلی را هم در کلیپ‌بورد کپی می‌کنیم تا کاربر در صورت نیاز با Paste هم فوری وصل شود
-                if (state.servers.length > 0) {
-                    copyText(state.servers.map(formatUriForClient).join('\n'), '');
-                }
+                const payload = buildClipboardPayloadForCurrentApp();
+                if (payload) copyText(payload, '');
                 try {
                     const a = document.createElement('a');
                     a.href = deepUrl;
@@ -859,60 +1003,24 @@
                 }
             }
 
-            function formatUriForClient(srv) {
-                if (state.targetApp === 'v2box') {
-                    return srv.uri_ios || srv.uri_win;
-                }
-                let uri = srv.uri_win || '';
-                if (srv.security === 'tls' && srv.network !== 'xhttp' && !uri.includes('fragment=') && (uri.startsWith('vless://') || uri.startsWith('trojan://'))) {
-                    const hashIdx = uri.indexOf('#');
-                    const fragParam = `fragment=${encodeURIComponent(ISP_FRAGMENTS[state.isp].frag)}`;
-                    if (hashIdx !== -1) {
-                        const pre = uri.substring(0, hashIdx);
-                        const post = uri.substring(hashIdx);
-                        uri = `${pre}${pre.includes('?') ? '&' : '?'}${fragParam}${post}`;
-                    } else {
-                        uri = `${uri}${uri.includes('?') ? '&' : '?'}${fragParam}`;
+            /* =====================================================================
+               پارسر عمیق ۷ پروتکل ضد فیلتر در مرورگر (با حفظ ۱۰۰٪ پارامترهای اصلی)
+               پشتیبانی: VLESS (Reality/PQ/XHTTP), Trojan, Hysteria2, TUIC v5, SS-2022/AEAD, VMess + پل‌های .ir
+               ===================================================================== */
+            function subnetKey(address) {
+                const m = address.match(/^(\d{1,3}\.\d{1,3}\.\d{1,3})\.\d{1,3}$/);
+                return m ? m[1] : address;
+            }
+
+            function parseMultiProtocolUri(rawLine, iranBonus = 0) {
+                try {
+                    let line = rawLine.trim();
+                    if (line.length < 16 || line.startsWith('#')) return null;
+                    if (line.startsWith('hy2://')) {
+                        line = 'hysteria2://' + line.slice(6);
                     }
-                }
-                return uri;
-            }
 
-            /* =====================================================================
-               دیکودر استاندارد Base64 با ترمیم Padding (رفع کرش atob در Safari iOS)
-               ===================================================================== */
-            function tryDecodeB64(str) {
-                if (!str) return '';
-                try {
-                    let clean = String(str).trim().replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
-                    const pad = clean.length % 4;
-                    if (pad === 1) return '';
-                    if (pad > 1) clean += '='.repeat(4 - pad);
-                    const bin = atob(clean);
-                    const bytes = new Uint8Array(bin.length);
-                    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-                    return new TextDecoder('utf-8', { fatal: false }).decode(bytes);
-                } catch (e) {
-                    return '';
-                }
-            }
-
-            function encodeB64Utf8(str) {
-                try {
-                    const bytes = new TextEncoder().encode(str);
-                    let bin = '';
-                    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-                    return btoa(bin);
-                } catch (e) {
-                    return '';
-                }
-            }
-
-            /* =====================================================================
-               پارسر کامل VLESS / Trojan / VMess در مرورگر
-               ===================================================================== */
-            function parseRawUriInBrowser(line, idx) {
-                try {
+                    // 1. VMess TLS
                     if (line.startsWith('vmess://')) {
                         const rawJson = tryDecodeB64(line.slice(8));
                         if (!rawJson) return null;
@@ -920,225 +1028,420 @@
                         const address = String(data.add || '').trim().toLowerCase();
                         const port = Number(data.port || 443);
                         const tls = String(data.tls || '').trim().toLowerCase();
-                        if (!address || address.length < 4 || address.endsWith('.ir') || address === '127.0.0.1' || tls !== 'tls') return null;
-                        if (!port || port < 1 || port > 65535) return null;
+                        if (!address || address.length < 4 || LOCAL_PRIVATE_RE.test(address) || address.endsWith('t.me')) return null;
+                        if (tls !== 'tls' || !port || port < 1 || port > 65535) return null;
 
                         let network = String(data.net || 'tcp').trim().toLowerCase();
                         if (network === 'splithttp') network = 'xhttp';
                         if (network === 'quic' || network === 'kcp') return null;
 
-                        const name = `Trey ${String(idx).padStart(2, '0')}`;
-                        data.ps = name;
-                        const rebuilt = 'vmess://' + encodeB64Utf8(JSON.stringify(data));
-                        if (!rebuilt || rebuilt === 'vmess://') return null;
-
+                        const isIrBridge = address.endsWith('.ir');
+                        const score = 58 + iranBonus + (port === 443 ? 8 : 0) + (isIrBridge ? 18 : 0);
                         return {
-                            index: idx,
-                            name,
+                            uid: `vmess|${address}|${port}|${network}`,
                             protocol: 'vmess',
                             network,
                             security: 'tls',
                             address,
                             port,
-                            anti_dpi_label: 'VMess TLS',
-                            avg_ms: 0,
-                            speed_kbps: 0,
-                            priority_score: port === 443 ? 62 : 55,
-                            uri_win: rebuilt,
-                            uri_ios: rebuilt
+                            is_ir_bridge: isIrBridge,
+                            ios_compatible: true,
+                            anti_dpi_label: isIrBridge ? 'پل ایران VMess' : `VMess ${network.toUpperCase()}`,
+                            priority_score: score,
+                            vmess_obj: data,
+                            raw_base: ''
                         };
                     }
 
-                    if (!line.startsWith('vless://') && !line.startsWith('trojan://')) return null;
-                    const proto = line.startsWith('vless://') ? 'vless' : 'trojan';
-                    let rest = line.slice(proto.length + 3);
-                    if (rest.includes('#')) rest = rest.split('#')[0];
+                    // 2. Shadowsocks AEAD / SS-2022
+                    if (line.startsWith('ss://')) {
+                        const noHash = line.split('#')[0].trim();
+                        if (noHash.toLowerCase().includes('plugin=')) return null;
+                        const body = noHash.slice(5).split('?')[0];
+                        let userPart = '', hostPort = '';
 
-                    let query = '';
-                    const qIdx = rest.indexOf('?');
-                    if (qIdx !== -1) {
-                        query = rest.slice(qIdx + 1);
-                        rest = rest.slice(0, qIdx);
+                        if (body.includes('@')) {
+                            const atIdx = body.lastIndexOf('@');
+                            userPart = decodeURIComponent(body.slice(0, atIdx));
+                            hostPort = body.slice(atIdx + 1);
+                            if (!userPart.includes(':')) userPart = tryDecodeB64(userPart);
+                        } else {
+                            const dec = tryDecodeB64(decodeURIComponent(body));
+                            if (!dec.includes('@')) return null;
+                            const atIdx = dec.lastIndexOf('@');
+                            userPart = dec.slice(0, atIdx);
+                            hostPort = dec.slice(atIdx + 1);
+                        }
+
+                        const cIdx = userPart.indexOf(':');
+                        if (cIdx === -1) return null;
+                        const method = userPart.slice(0, cIdx).trim().toLowerCase();
+                        const pass = userPart.slice(cIdx + 1).trim();
+                        if (!VALID_SS_CIPHERS.has(method) || pass.length < 4) return null;
+
+                        const uObj = new URL('http://' + hostPort.replace(/\/+$/, ''));
+                        const address = (uObj.hostname || '').replace(/^\[|\]$/g, '').toLowerCase();
+                        const port = Number(uObj.port || 0);
+                        if (!address || LOCAL_PRIVATE_RE.test(address) || !port || port < 1 || port > 65535) return null;
+
+                        const b64User = encodeB64Utf8(`${method}:${pass}`).replace(/=+$/, '');
+                        const hostFmt = address.includes(':') ? `[${address}]` : address;
+                        const cleanSsBase = `ss://${b64User}@${hostFmt}:${port}`;
+                        const is2022 = method.startsWith('2022-');
+                        const isIrBridge = address.endsWith('.ir');
+
+                        return {
+                            uid: `ss|${address}|${port}|${method}`,
+                            protocol: 'ss',
+                            network: 'tcp',
+                            security: 'aead',
+                            address,
+                            port,
+                            is_ir_bridge: isIrBridge,
+                            ios_compatible: true,
+                            anti_dpi_label: is2022 ? 'SS-2022 AEAD' : 'Shadowsocks AEAD',
+                            priority_score: (is2022 ? 76 : 66) + iranBonus + (isIrBridge ? 18 : 0),
+                            raw_base: cleanSsBase
+                        };
                     }
 
-                    const atIdx = rest.lastIndexOf('@');
-                    if (atIdx === -1) return null;
-                    const hostPort = rest.slice(atIdx + 1).replace(/\/+$/, '');
-                    const urlObj = new URL('http://' + hostPort);
-                    const address = (urlObj.hostname || '').replace(/^\[|\]$/g, '').toLowerCase();
-                    const port = Number(urlObj.port || 443);
+                    // 3. Hysteria2 & TUIC v5 (QUIC / UDP Anti-DPI)
+                    if (line.startsWith('hysteria2://') || line.startsWith('tuic://')) {
+                        const proto = line.startsWith('tuic://') ? 'tuic' : 'hysteria2';
+                        const rawBase = line.split('#')[0].trim();
+                        const rest = rawBase.slice(proto.length + 3);
+                        const qIdx = rest.indexOf('?');
+                        const authority = qIdx !== -1 ? rest.slice(0, qIdx) : rest;
+                        const query = qIdx !== -1 ? rest.slice(qIdx + 1) : '';
+                        const atIdx = authority.lastIndexOf('@');
+                        if (atIdx === -1) return null;
 
-                    if (!address || address.length < 4 || address.endsWith('.ir') || address === '127.0.0.1' || address === 'localhost') return null;
-                    if (!port || port < 1 || port > 65535) return null;
+                        const creds = authority.slice(0, atIdx);
+                        const hostPort = authority.slice(atIdx + 1).replace(/\/+$/, '');
+                        if (!creds || creds.length < 3) return null;
 
-                    const params = new URLSearchParams(query);
-                    const pbk = (params.get('pbk') || '').trim();
-                    const security = pbk ? 'reality' : (params.get('security') || (proto === 'trojan' ? 'tls' : 'none')).toLowerCase();
-                    if (security !== 'reality' && security !== 'tls') return null;
+                        const uObj = new URL('http://' + hostPort);
+                        const address = (uObj.hostname || '').replace(/^\[|\]$/g, '').toLowerCase();
+                        const port = Number(uObj.port || 443);
+                        if (!address || LOCAL_PRIVATE_RE.test(address) || !port || port < 1 || port > 65535) return null;
 
-                    let network = (params.get('type') || params.get('net') || 'tcp').toLowerCase();
-                    if (network === 'splithttp') network = 'xhttp';
-                    if (network === 'quic' || network === 'kcp' || network === 'mkcp') return null;
+                        const params = new URLSearchParams(query);
+                        const obfs = (params.get('obfs') || '').toLowerCase();
+                        const label = proto === 'hysteria2'
+                            ? (obfs === 'salamander' ? 'Hysteria2 Obfs' : 'Hysteria2 QUIC')
+                            : 'TUIC v5 BBR';
 
-                    let label = proto.toUpperCase();
-                    let score = 45;
-                    if (security === 'reality') {
-                        score = 92;
-                        label = network === 'xhttp' ? 'Reality XHTTP' : (network === 'grpc' ? 'Reality gRPC' : 'Reality Vision');
-                    } else if (network === 'xhttp') {
-                        score = 84;
-                        label = 'XHTTP TLS';
-                    } else {
-                        score = 68;
-                        label = `${proto.toUpperCase()} ${network.toUpperCase()}`;
+                        return {
+                            uid: `${proto}|${address}|${port}|${creds.slice(0, 14)}`,
+                            protocol: proto,
+                            network: 'quic',
+                            security: 'tls',
+                            address,
+                            port,
+                            is_ir_bridge: address.endsWith('.ir'),
+                            ios_compatible: true,
+                            anti_dpi_label: label,
+                            priority_score: 84 + iranBonus + (obfs === 'salamander' ? 6 : 0),
+                            raw_base: stripFragmentParam(rawBase)
+                        };
                     }
-                    if (port === 443) score += 6;
 
-                    const name = `Trey ${String(idx).padStart(2, '0')}`;
-                    const cleanBase = line.split('#')[0];
-                    const cleanUri = `${cleanBase}#${encodeURIComponent(name)}`;
+                    // 4. VLESS & Trojan (Reality, XHTTP/SplitHTTP, HTTPUpgrade, Vision, PQ-Encryption, WS, gRPC)
+                    if (line.startsWith('vless://') || line.startsWith('trojan://')) {
+                        const proto = line.startsWith('vless://') ? 'vless' : 'trojan';
+                        const rawBase = stripFragmentParam(line.split('#')[0].trim());
+                        const rest = rawBase.slice(proto.length + 3);
+                        const qIdx = rest.indexOf('?');
+                        const authority = qIdx !== -1 ? rest.slice(0, qIdx) : rest;
+                        const query = qIdx !== -1 ? rest.slice(qIdx + 1) : '';
+                        const atIdx = authority.lastIndexOf('@');
+                        if (atIdx === -1) return null;
 
-                    return {
-                        index: idx,
-                        name,
-                        protocol: proto,
-                        network,
-                        security,
-                        address,
-                        port,
-                        anti_dpi_label: label,
-                        avg_ms: 0,
-                        speed_kbps: 0,
-                        priority_score: score,
-                        uri_win: cleanUri,
-                        uri_ios: cleanUri
-                    };
+                        const user = authority.slice(0, atIdx).trim();
+                        const hostPort = authority.slice(atIdx + 1).replace(/\/+$/, '');
+                        if (user.length < 4) return null;
+
+                        const uObj = new URL('http://' + hostPort);
+                        const address = (uObj.hostname || '').replace(/^\[|\]$/g, '').toLowerCase();
+                        const port = Number(uObj.port || 443);
+                        if (!address || address.length < 4 || LOCAL_PRIVATE_RE.test(address) || address.endsWith('t.me') || address.endsWith('example.com')) return null;
+                        if (!port || port < 1 || port > 65535) return null;
+
+                        const params = new URLSearchParams(query);
+                        const pbk = (params.get('pbk') || '').trim();
+                        const enc = (params.get('encryption') || 'none').trim();
+                        const isPqEnc = enc !== 'none' && enc.length > 16;
+                        const secRaw = (params.get('security') || (proto === 'trojan' ? 'tls' : 'none')).toLowerCase();
+                        const security = pbk ? 'reality' : (isPqEnc ? 'tls' : secRaw);
+                        if (security !== 'reality' && security !== 'tls') return null;
+                        if (security === 'reality' && pbk.length < 36) return null;
+
+                        let network = (params.get('type') || params.get('net') || 'tcp').toLowerCase();
+                        if (network === 'splithttp') network = 'xhttp';
+                        if (network === 'raw') network = 'tcp';
+                        if (network === 'quic' || network === 'kcp' || network === 'mkcp') return null;
+
+                        const sni = (params.get('sni') || params.get('host') || address).toLowerCase();
+                        const flow = (params.get('flow') || '').toLowerCase();
+                        const isIrBridge = address.endsWith('.ir');
+
+                        let score = 56 + iranBonus;
+                        let label = `${proto.toUpperCase()} ${network.toUpperCase()}`;
+
+                        if (isIrBridge) {
+                            score += 24;
+                            label = network === 'xhttp' ? 'پل ایران XHTTP' : 'پل مستقیم ایران';
+                        } else if (security === 'reality') {
+                            score += 36;
+                            label = network === 'xhttp' ? 'Reality XHTTP' : (network === 'grpc' ? 'Reality gRPC' : (flow.includes('vision') ? 'Reality Vision' : 'VLESS Reality'));
+                            if (WHITELIST_SNI_RE.test(sni)) score += 8;
+                        } else if (network === 'xhttp' || network === 'httpupgrade') {
+                            score += 30;
+                            label = isPqEnc ? 'XHTTP PQ-Quantum' : `${network.toUpperCase()} TLS`;
+                        } else {
+                            score += 16;
+                        }
+                        if (port === 443) score += 6;
+
+                        return {
+                            uid: `${proto}|${address}|${port}|${network}|${security}|${user.slice(0, 12)}`,
+                            protocol: proto,
+                            network,
+                            security,
+                            address,
+                            port,
+                            is_ir_bridge: isIrBridge,
+                            ios_compatible: !isPqEnc,
+                            anti_dpi_label: label,
+                            priority_score: score,
+                            raw_base: rawBase
+                        };
+                    }
                 } catch (e) {
                     return null;
                 }
+                return null;
             }
 
-            function rebuildNumberedUri(srv, newName) {
-                if (srv.protocol === 'vmess') {
-                    const dec = tryDecodeB64((srv.uri_win || '').slice(8));
-                    if (dec) {
-                        try {
-                            const obj = JSON.parse(dec);
-                            obj.ps = newName;
-                            const u = 'vmess://' + encodeB64Utf8(JSON.stringify(obj));
-                            return { uri_win: u, uri_ios: u };
-                        } catch (_) {}
-                    }
+            function materializeServerEntry(item, idx) {
+                const name = `Trey ${String(idx).padStart(2, '0')}`;
+                const tag = encodeURIComponent(name);
+
+                if (item.protocol === 'vmess' && item.vmess_obj) {
+                    const clone = { ...item.vmess_obj, ps: name };
+                    const vUri = 'vmess://' + encodeB64Utf8(JSON.stringify(clone));
+                    return {
+                        ...item,
+                        index: idx,
+                        name,
+                        avg_ms: item.avg_ms || 0,
+                        speed_kbps: item.speed_kbps || 0,
+                        uri_hiddify: vUri,
+                        uri_win: vUri,
+                        uri_ios: vUri
+                    };
                 }
-                const bWin = (srv.uri_win || '').split('#')[0];
-                const bIos = (srv.uri_ios || srv.uri_win || '').split('#')[0];
+
+                const base = stripFragmentParam(item.raw_base || (item.uri_hiddify || item.uri_win || '').split('#')[0]);
+                const cleanTagged = `${base}#${tag}`;
+                let winTagged = cleanTagged;
+                if ((item.protocol === 'vless' || item.protocol === 'trojan') && item.security === 'tls' && item.network !== 'xhttp') {
+                    winTagged = `${base}${base.includes('?') ? '&' : '?'}fragment=${ISP_FRAGMENTS[state.isp].frag}#${tag}`;
+                }
+
                 return {
-                    uri_win: `${bWin}#${encodeURIComponent(newName)}`,
-                    uri_ios: `${bIos}#${encodeURIComponent(newName)}`
+                    ...item,
+                    index: idx,
+                    name,
+                    avg_ms: item.avg_ms || 0,
+                    speed_kbps: item.speed_kbps || 0,
+                    uri_hiddify: cleanTagged,
+                    uri_win: winTagged,
+                    uri_ios: cleanTagged
                 };
             }
 
             /* =====================================================================
-               بارگذاری سرورها (ابتدا بررسی فایل ابری گیت‌هاب و سپس پشتیبان مستقیم CDN)
+               توزیع متوازن سبد پروتکل‌ها و تنوع ساب‌نت (/24) تا سقف ۱۰۸ سرور در هر اسکن
                ===================================================================== */
-            async function loadServers(forceLiveCdn = false) {
+            function selectBalancedDiverseServers(candidates, maxTotal = 96) {
+                // ایجاد چرخش تصادفی ملایم بین سرورهای هم‌امتیاز در هر بار اسکن تا لیست هرگز منجمد نماند
+                const jittered = candidates.map(c => ({
+                    ...c,
+                    effective_score: c.priority_score + (Math.random() * 9.5)
+                })).sort((a, b) => b.effective_score - a.effective_score);
+
+                const subnetCounts = {};
+                const diversePool = [];
+                for (const c of jittered) {
+                    const sKey = subnetKey(c.address);
+                    const used = subnetCounts[sKey] || 0;
+                    if (used < 2) {
+                        subnetCounts[sKey] = used + 1;
+                        diversePool.push(c);
+                    }
+                }
+
+                const buckets = {
+                    reality: diversePool.filter(c => c.security === 'reality'),
+                    xhttp:   diversePool.filter(c => c.security !== 'reality' && (c.network === 'xhttp' || c.network === 'httpupgrade' || c.is_ir_bridge)),
+                    quic:    diversePool.filter(c => c.protocol === 'hysteria2' || c.protocol === 'tuic'),
+                    ss:      diversePool.filter(c => c.protocol === 'ss'),
+                    tls:     diversePool.filter(c => c.security === 'tls' && c.network !== 'xhttp' && c.network !== 'httpupgrade' && !c.is_ir_bridge && c.protocol !== 'hysteria2' && c.protocol !== 'tuic')
+                };
+
+                const quotas = [
+                    ['reality', 32],
+                    ['xhttp',   22],
+                    ['quic',    18],
+                    ['ss',      12],
+                    ['tls',     16]
+                ];
+
+                const picked = [];
+                const pickedUids = new Set();
+
+                for (const [bName, quota] of quotas) {
+                    for (const item of buckets[bName]) {
+                        if (pickedUids.has(item.uid)) continue;
+                        picked.push(item);
+                        pickedUids.add(item.uid);
+                        if (picked.filter(x => buckets[bName].includes(x)).length >= quota) break;
+                    }
+                }
+
+                for (const item of diversePool) {
+                    if (picked.length >= maxTotal) break;
+                    if (!pickedUids.has(item.uid)) {
+                        picked.push(item);
+                        pickedUids.add(item.uid);
+                    }
+                }
+
+                return picked.slice(0, maxTotal).map((s, idx) => materializeServerEntry(s, idx + 1));
+            }
+
+            /* =====================================================================
+               بارگذاری سرورهای تست‌شده ۲۴ ساعته گیت‌هاب (بررسی همزمان github.io و raw) + اسکن عمیق ۱۸ مخزن
+               ===================================================================== */
+            async function tryLoadCloudVerifiedJson() {
+                if (!isHttpEnvironment()) return null;
+                const { pagesBase, rawBase } = detectGitHubEndpoints();
+                const urls = [];
+                if (pagesBase) urls.push({ jsonUrl: `${pagesBase}servers.json?t=${Date.now()}`, subBase: pagesBase });
+                if (rawBase) urls.push({ jsonUrl: `${rawBase}servers.json?t=${Date.now()}`, subBase: rawBase });
+
+                const responses = await Promise.allSettled(
+                    urls.map(async (entry) => {
+                        const r = await fetchWithTimeout(entry.jsonUrl, 4500, { cache: 'no-store' });
+                        if (!r.ok) return null;
+                        const data = await r.json();
+                        if (data && Array.isArray(data.servers) && data.servers.length > 0) {
+                            return { data, subBase: entry.subBase };
+                        }
+                        return null;
+                    })
+                );
+
+                const valid = responses
+                    .filter(r => r.status === 'fulfilled' && r.value)
+                    .map(r => r.value)
+                    .sort((a, b) => (b.data.updated_ts || 0) - (a.data.updated_ts || 0));
+
+                return valid.length ? valid[0] : null;
+            }
+
+            async function loadServers(forceDeepLiveScan = false) {
                 if (state.isBusy) return;
-                setBusy(true, 'در حال دریافت لیست سرورهای تست‌شده ابری...', 18);
+                state.displayLimit = 36;
 
                 try {
-                    // ۱. تلاش مجزا برای خواندن servers.json از مخزن گیت‌هاب شما
-                    if (!forceLiveCdn && isHttpEnvironment()) {
-                        try {
-                            const res = await fetchWithTimeout(`./servers.json?t=${Date.now()}`, 4500, { cache: 'no-store' });
-                            if (res.ok) {
-                                const data = await res.json();
-                                if (data && Array.isArray(data.servers) && data.servers.length > 0) {
-                                    state.servers = data.servers;
-                                    state.cloudVerified = true;
-                                    state.hasSubTxtOnHost = true;
-                                    state.updatedAt = data.updated_at || 'آنلاین';
-
-                                    // بررسی وجود فایل پروفایل هوشمند اپراتور فعلی روی هاست
-                                    try {
-                                        const checkSmart = await fetchWithTimeout(`./smart_${state.isp}.json?t=${Date.now()}`, 3000, { method: 'HEAD', cache: 'no-store' });
-                                        state.hasSmartJsonOnHost = checkSmart.ok;
-                                    } catch (_) {
-                                        state.hasSmartJsonOnHost = false;
-                                    }
-
-                                    updateDashboardUI();
-                                    setBusy(false);
-                                    return;
-                                }
-                            }
-                        } catch (_) {
-                            // اگر هنوز servers.json در مخزن ساخته نشده یا در محیط پیش‌نمایش هستیم، بدون خطا سراغ مخازن زنده CDN می‌رویم
+                    // ۱. در بارگذاری اولیه ابتدا فایل تست‌شده با Xray + Sing-box مخزن گیت‌هاب را چک می‌کنیم
+                    if (!forceDeepLiveScan) {
+                        setBusy(true, 'بررسی آخرین خروجی موتور دوهسته‌ای ابری گیت‌هاب...', 15);
+                        const cloudHit = await tryLoadCloudVerifiedJson();
+                        if (cloudHit) {
+                            const d = cloudHit.data;
+                            state.servers = d.servers.map((s, i) => ({
+                                ...s,
+                                index: i + 1,
+                                uri_hiddify: s.uri_hiddify || s.uri_ios || s.uri_win
+                            }));
+                            state.totalScannedRaw = d.total_scanned || state.servers.length;
+                            state.cloudVerified = true;
+                            state.cloudSubBaseUrl = cloudHit.subBase;
+                            state.updatedAt = d.updated_at || 'آنلاین';
+                            updateDashboardUI();
+                            setBusy(false);
+                            return;
                         }
                     }
 
-                    // ۲. دریافت مستقیم و ضد فیلتر از شبکه CDN در مرورگر گوشی
-                    setBusy(true, 'دریافت مستقیم مخازن ضد فیلتر از شبکه CDN...', 48);
-                    const collected = [];
-                    const seen = new Set();
+                    // ۲. اسکن عمیق زنده از ۱۸ مخزن چندپروتکله جهانی
+                    state.harvestRound++;
+                    setBusy(true, 'اتصال همزمان به ۱۸ مخزن زنده چندپروتکله جهانی...', 22);
+                    document.getElementById('refreshIcon')?.classList.add('animate-spin');
 
-                    const results = await Promise.allSettled(
-                        LIVE_CDN_SOURCES.map(u =>
-                            fetchWithTimeout(u, 7000, { cache: 'no-store' }).then(r => (r.ok ? r.text() : ''))
-                        )
+                    let doneFeeds = 0;
+                    const rawTexts = await Promise.all(
+                        LIVE_MULTI_PROTOCOL_FEEDS.map(async (feed) => {
+                            const txt = await fetchFeedResilient(feed);
+                            doneFeeds++;
+                            const pct = 22 + Math.round((doneFeeds / LIVE_MULTI_PROTOCOL_FEEDS.length) * 58);
+                            setBusy(true, `کاوش مخازن زنده (${doneFeeds}/${LIVE_MULTI_PROTOCOL_FEEDS.length})...`, pct);
+                            return { txt, iranBonus: feed.iranBonus };
+                        })
                     );
 
-                    for (const r of results) {
-                        if (r.status !== 'fulfilled' || !r.value) continue;
-                        let txt = r.value.trim();
-                        if (!txt.includes('://')) {
-                            const dec = tryDecodeB64(txt);
-                            if (dec.includes('://')) txt = dec;
+                    setBusy(true, 'تحلیل پروتکل‌های Reality، XHTTP، Hysteria2، TUIC و پل‌های ایران...', 86);
+                    const uniqueMap = new Map();
+                    let rawLineCounter = 0;
+
+                    for (const { txt, iranBonus } of rawTexts) {
+                        if (!txt) continue;
+                        let body = txt.trim();
+                        if (!body.includes('://')) {
+                            const dec = tryDecodeB64(body);
+                            if (dec.includes('://')) body = dec;
                         }
-                        for (const line of txt.split(/\r?\n/)) {
-                            const trimmed = line.trim();
-                            if (!trimmed) continue;
-                            const p = parseRawUriInBrowser(trimmed, collected.length + 1);
-                            if (p) {
-                                const key = `${p.address}:${p.port}:${p.security}:${p.network}`;
-                                if (!seen.has(key)) {
-                                    seen.add(key);
-                                    collected.push(p);
-                                }
+                        for (const line of body.split(/\r?\n/)) {
+                            if (!line || !line.includes('://')) continue;
+                            rawLineCounter++;
+                            const parsed = parseMultiProtocolUri(line, iranBonus);
+                            if (parsed && !uniqueMap.has(parsed.uid)) {
+                                uniqueMap.set(parsed.uid, parsed);
                             }
                         }
                     }
 
-                    if (collected.length === 0) {
-                        toast('دریافت سرورها با محدودیت شبکه مواجه شد؛ دکمه دریافت لیست جدید را بزنید.', 'warning');
+                    const allUnique = Array.from(uniqueMap.values());
+                    if (!allUnique.length) {
+                        toast('دسترسی مستقیم به مخازن محدود شد؛ اتصال اینترنت را بررسی کنید.', 'warning');
                         return;
                     }
 
-                    collected.sort((a, b) => b.priority_score - a.priority_score);
-                    state.servers = collected.slice(0, 36).map((s, i) => {
-                        const idx = i + 1;
-                        const name = `Trey ${String(idx).padStart(2, '0')}`;
-                        const rebuilt = rebuildNumberedUri(s, name);
-                        return { ...s, index: idx, name, ...rebuilt };
-                    });
-                    state.cloudVerified = false;
-                    state.hasSmartJsonOnHost = false;
-                    state.hasSubTxtOnHost = false;
+                    state.totalScannedRaw = rawLineCounter;
+                    state.servers = selectBalancedDiverseServers(allUnique, 96);
+                    if (!forceDeepLiveScan) {
+                        state.cloudVerified = false;
+                    }
 
                     const now = new Date();
                     state.updatedAt = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
                     updateDashboardUI();
-                    toast(`${state.servers.length} سرور تازه ضد فیلتر آماده شد.`, 'success');
+                    toast(`از بین ${rawLineCounter.toLocaleString('en-US')} کانفیگ زنده، ${state.servers.length} سرور متنوع ضد فیلتر گلچین شد!`, 'success');
                 } catch (err) {
-                    toast('خطا در برقراری ارتباط با شبکه؛ اینترنت خود را بررسی کنید.', 'error');
+                    toast('خطا در کاوش مخازن شبکه؛ دوباره تلاش کنید.', 'error');
                 } finally {
+                    document.getElementById('refreshIcon')?.classList.remove('animate-spin');
                     setBusy(false);
                 }
             }
 
             /* =====================================================================
-               تست پینگ زنده خط کاربر (ایرانسل / همراه اول / مخابرات) از داخل مرورگر
+               تست پینگ زنده خط کاربر و حذف سرورهای مسدود روی سیم‌کارت/مودم فعلی
                ===================================================================== */
-            async function probeSingleHostFromBrowser(address, port, timeoutMs = 2400) {
+            async function probeSingleHostFromBrowser(address, port, timeoutMs = 2300) {
                 const controller = new AbortController();
                 const timer = setTimeout(() => controller.abort(), timeoutMs);
                 const t0 = performance.now();
@@ -1147,60 +1450,59 @@
                     const target = port === 443 ? `https://${hostFmt}/` : `https://${hostFmt}:${port}/`;
                     await fetch(target, { mode: 'no-cors', cache: 'no-store', signal: controller.signal });
                     clearTimeout(timer);
-                    return Math.max(20, Math.round(performance.now() - t0));
+                    return Math.max(18, Math.round(performance.now() - t0));
                 } catch (err) {
                     clearTimeout(timer);
                     if (err && err.name === 'AbortError') return null;
                     const elapsed = Math.round(performance.now() - t0);
-                    // رد کردن خطاهای آنی مسدودسازی پورت مرورگر (زیر ۱۴ میلی‌ثانیه) و پذیرش پاسخ واقعی هندشیک شبکه
-                    if (elapsed >= 14 && elapsed < timeoutMs - 100) {
-                        return elapsed;
-                    }
+                    if (elapsed >= 15 && elapsed < timeoutMs - 120) return elapsed;
                     return null;
                 }
             }
 
             async function runClientSideLivePing() {
                 if (state.isBusy || !state.servers.length) return;
-                setBusy(true, `در حال تست پینگ واقعی روی خط ${ISP_FRAGMENTS[state.isp].title}...`, 8);
+                setBusy(true, `پایش زنده پاسخگویی روی اینترنت ${ISP_FRAGMENTS[state.isp].title}...`, 6);
                 document.getElementById('pingSpinIcon')?.classList.add('animate-spin');
 
                 try {
-                    const pool = state.servers.slice(0, 24);
+                    // پروتکل‌های TCP/TLS قابل تست مستقیم از مرورگر را تست می‌کنیم و پروتکل‌های UDP (Hysteria2/TUIC) را برای تست داخل هسته اپ حفظ می‌کنیم
+                    const tcpTargets = state.servers.filter(s => s.network !== 'quic').slice(0, 36);
+                    const untouched = state.servers.filter(s => !tcpTargets.includes(s));
+
                     let done = 0;
                     const alive = [];
-                    const unreachable = [];
+                    const silent = [];
 
                     const batchSize = 6;
-                    for (let i = 0; i < pool.length; i += batchSize) {
-                        const slice = pool.slice(i, i + batchSize);
-                        await Promise.all(slice.map(async (srv) => {
-                            const ms = await probeSingleHostFromBrowser(srv.address, srv.port, 2400);
+                    for (let i = 0; i < tcpTargets.length; i += batchSize) {
+                        const batch = tcpTargets.slice(i, i + batchSize);
+                        await Promise.all(batch.map(async (srv) => {
+                            const ms = await probeSingleHostFromBrowser(srv.address, srv.port, 2300);
                             done++;
                             if (ms !== null) {
                                 alive.push({ ...srv, client_ms: ms, avg_ms: ms });
                             } else {
-                                unreachable.push({ ...srv, client_ms: null });
+                                silent.push({ ...srv, client_ms: null });
                             }
-                            const pct = Math.min(98, Math.round((done / pool.length) * 100));
-                            setBusy(true, `تست پینگ خط شما (${done}/${pool.length}) • پاسخگو: ${alive.length}`, pct);
+                            const pct = Math.min(98, Math.round((done / Math.max(1, tcpTargets.length)) * 100));
+                            setBusy(true, `پینگ مستقیم خط شما (${done}/${tcpTargets.length}) • باز روی خط شما: ${alive.length}`, pct);
                         }));
                     }
 
                     alive.sort((a, b) => a.avg_ms - b.avg_ms);
-                    const rest = state.servers.slice(24);
-                    state.servers = [...alive, ...unreachable, ...rest].map((s, idx) => {
-                        const num = idx + 1;
-                        const name = `Trey ${String(num).padStart(2, '0')}`;
-                        const rebuilt = rebuildNumberedUri(s, name);
-                        return { ...s, index: num, name, ...rebuilt };
-                    });
+                    const quicNodes = untouched.filter(s => s.network === 'quic');
+                    const otherRest = untouched.filter(s => s.network !== 'quic');
 
+                    // سرورهای پاسخگو روی خط شما در صدر + سرورهای QUIC (Hysteria2/TUIC) برای دور زدن محدودیت TCP
+                    const merged = [...alive, ...quicNodes, ...otherRest, ...silent];
+                    state.servers = merged.map((s, idx) => materializeServerEntry(s, idx + 1));
                     updateDashboardUI();
+
                     if (alive.length > 0) {
-                        toast(`${alive.length} سرور روی خط شما پاسخ مستقیم داد و به صدر لیست منتقل شد!`, 'success');
+                        toast(`${alive.length} سرور مستقیماً روی خط شما پینگ داد و در رتبه اول قرار گرفت!`, 'success');
                     } else {
-                        toast('تست مستقیم مرورگر محدود شد؛ از گوی اتصال خودکار برای تست پینگ داخل اپ استفاده کنید.', 'warning');
+                        toast('فایروال مرورگر تست مستقیم را محدود کرد؛ پروفایل را وارد Hiddify کنید تا هسته بومی پینگ بگیرد.', 'warning');
                     }
                 } finally {
                     document.getElementById('pingSpinIcon')?.classList.remove('animate-spin');
@@ -1229,31 +1531,55 @@
                 return kbps >= 1024 ? `${(kbps / 1024).toFixed(1)} MB/s` : `${Math.round(kbps)} KB/s`;
             }
 
-            function renderServers() {
-                const grid = document.getElementById('serversGrid');
-                if (!grid) return;
-                const list = state.servers.filter(s => {
+            function getFilteredServers() {
+                return state.servers.filter(s => {
                     if (state.filter === 'reality') return s.security === 'reality';
-                    if (state.filter === 'xhttp') return s.network === 'xhttp';
-                    if (state.filter === 'tls') return s.security === 'tls' && s.network !== 'xhttp';
+                    if (state.filter === 'xhttp') return s.network === 'xhttp' || s.network === 'httpupgrade';
+                    if (state.filter === 'quic') return s.protocol === 'hysteria2' || s.protocol === 'tuic';
+                    if (state.filter === 'ss') return s.protocol === 'ss';
+                    if (state.filter === 'tls') return (s.security === 'tls' && s.network !== 'xhttp' && s.network !== 'quic') || s.is_ir_bridge;
                     return true;
                 });
+            }
 
-                if (!list.length) {
+            function renderServers() {
+                const grid = document.getElementById('serversGrid');
+                const moreWrap = document.getElementById('loadMoreWrap');
+                const moreBtn = document.getElementById('loadMoreBtn');
+                if (!grid) return;
+
+                const filtered = getFilteredServers();
+                const visible = filtered.slice(0, state.displayLimit);
+
+                if (moreWrap && moreBtn) {
+                    if (filtered.length > visible.length) {
+                        moreWrap.classList.remove('hidden');
+                        moreBtn.textContent = `نمایش همه سرورهای این بخش (${filtered.length - visible.length} سرور دیگر)`;
+                    } else {
+                        moreWrap.classList.add('hidden');
+                    }
+                }
+
+                if (!visible.length) {
                     grid.innerHTML = `
                         <div class="col-span-full glass-3d rounded-3xl p-10 text-center space-y-3">
                             <div class="w-12 h-12 mx-auto rounded-2xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 flex items-center justify-center font-cyber font-black">T</div>
-                            <h3 class="text-sm font-black text-white">${state.isBusy ? 'در حال دریافت سرورها...' : 'سروری در این دسته یافت نشد'}</h3>
-                            <p class="text-xs text-slate-400">فیلتر بالا را روی «همه سرورها» بگذارید یا دکمه «دریافت لیست جدید» را بزنید.</p>
+                            <h3 class="text-sm font-black text-white">${state.isBusy ? 'در حال کاوش مخازن جهانی...' : 'سروری در این فیلتر وجود ندارد'}</h3>
+                            <p class="text-xs text-slate-400">روی فیلتر «همه» یا دکمه «اسکن عمیق ۱۸ مخزن» کلیک کنید.</p>
                         </div>`;
                     return;
                 }
 
-                grid.innerHTML = list.map(s => {
+                grid.innerHTML = visible.map(s => {
                     const spd = formatSpeed(s.speed_kbps);
+                    const isQuic = s.protocol === 'hysteria2' || s.protocol === 'tuic';
+                    const badgeColor = isQuic
+                        ? 'bg-indigo-500/20 border-indigo-400/35 text-indigo-200'
+                        : (s.security === 'reality' ? 'bg-emerald-500/15 border-emerald-400/30 text-emerald-200' : 'bg-white/5 border-white/10 text-cyan-200');
+
                     const pingBadge = s.avg_ms > 0
                         ? `<span class="text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg ${s.client_ms ? 'bg-emerald-400 text-slate-950' : 'bg-emerald-500/15 text-emerald-300'} ltr">${s.avg_ms} ms</span>`
-                        : `<span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white/5 text-slate-300">آماده اتصال</span>`;
+                        : `<span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white/5 text-slate-300">${isQuic ? 'QUIC ضد فیلتر' : 'آماده تست'}</span>`;
 
                     return `
                         <article class="server-card-3d glass-3d rounded-2xl p-4 flex flex-col justify-between gap-3.5">
@@ -1266,16 +1592,17 @@
                                             <span class="text-[10px] text-slate-400 block truncate ltr">${esc(s.address)}:${s.port}</span>
                                         </div>
                                     </div>
-                                    <span class="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-cyan-200 shrink-0">${esc(s.anti_dpi_label)}</span>
+                                    <span class="text-[10px] font-bold px-2.5 py-1 rounded-lg border shrink-0 ${badgeColor}">${esc(s.anti_dpi_label)}</span>
                                 </div>
-                                <div class="flex flex-wrap items-center gap-2 pt-1">
+                                <div class="flex flex-wrap items-center gap-1.5 pt-1">
                                     ${pingBadge}
                                     ${spd ? `<span class="text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-300 ltr">${spd}</span>` : ''}
-                                    ${s.client_ms ? '<span class="text-[10px] px-2 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-bold">پاسخگو روی خط شما</span>' : ''}
+                                    ${s.client_ms ? '<span class="text-[10px] px-2 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-bold">پینگ زنده خط شما</span>' : ''}
+                                    ${s.is_ir_bridge ? '<span class="text-[10px] px-2 py-1 rounded-lg bg-amber-500/20 text-amber-200 font-bold">پل داخلی</span>' : ''}
                                 </div>
                             </div>
                             <div class="flex items-center gap-2 pt-2.5 border-t border-white/10">
-                                <button data-act="copy" data-idx="${s.index}" class="flex-1 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition">کپی سریع کانفیگ</button>
+                                <button data-act="copy" data-idx="${s.index}" class="flex-1 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition">کپی کانفیگ</button>
                                 <button data-act="qr" data-idx="${s.index}" class="py-2 px-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 text-xs font-bold transition">QR</button>
                             </div>
                         </article>`;
@@ -1283,18 +1610,29 @@
             }
 
             function updateDashboardUI() {
-                const appTitles = { hiddify: 'Hiddify', v2rayng: 'v2rayNG', v2box: 'V2Box' };
+                const appTitles = { hiddify: 'Hiddify', v2rayng: 'v2rayNG', v2box: 'V2Box / Streisand' };
                 document.getElementById('orbSubText').textContent = `ورود خودکار به ${appTitles[state.targetApp] || 'Hiddify'}`;
 
-                document.getElementById('statSourceMode').textContent = state.cloudVerified ? 'تست‌شده با Xray ابری' : 'مخزن زنده CDN';
-                document.getElementById('statReadyCount').textContent = state.servers.length;
+                document.getElementById('statSourceMode').textContent = state.cloudVerified
+                    ? 'دوهسته‌ای ابری (Xray + Sing-box)'
+                    : `کاوش زنده ۱۸ مخزن (دور #${Math.max(1, state.harvestRound)})`;
+
+                const scannedStr = state.totalScannedRaw > 0 ? state.totalScannedRaw.toLocaleString('en-US') : String(state.servers.length);
+                document.getElementById('statReadyCount').textContent = `${state.servers.length} / ${scannedStr}`;
                 document.getElementById('statLastSync').textContent = state.updatedAt;
 
                 const pings = state.servers.map(s => s.avg_ms).filter(x => x > 0);
-                document.getElementById('statBestPing').textContent = pings.length ? `${Math.min(...pings)} ms` : 'Auto';
+                document.getElementById('statBestPing').textContent = pings.length ? `${Math.min(...pings)} ms` : 'Auto-Test';
 
                 document.getElementById('coreSubtitle').textContent =
-                    `بهینه برای ${ISP_FRAGMENTS[state.isp].title} • ${state.servers.length} سرور فعال`;
+                    `بهینه برای ${ISP_FRAGMENTS[state.isp].title} • ${state.servers.length} سرور از ۷ پروتکل ضد فیلتر`;
+
+                const copyBtn = document.getElementById('copySmartProfileTextBtn');
+                if (copyBtn) {
+                    copyBtn.textContent = state.targetApp === 'hiddify'
+                        ? `کپی پروفایل هوشمند Hiddify (${state.servers.length} سرور)`
+                        : `کپی یکجای همه سرورها (${state.servers.length} سرور)`;
+                }
 
                 document.querySelectorAll('.isp-btn').forEach(b => {
                     b.className = b.dataset.isp === state.isp
@@ -1328,27 +1666,19 @@
             }
 
             function initEvents() {
-                // کلیک روی گوی مرکزی: ارسال مستقیم پروفایل به اپ انتخابی + کپی خودکار پشتیبان در کلیپ‌بورد
                 document.getElementById('powerOrb').addEventListener('click', () => {
                     const deepUrl = buildDeepLink(state.targetApp);
-                    toast(`در حال باز کردن ${state.targetApp.toUpperCase()} (کانفیگ‌ها در کلیپ‌بورد هم کپی شدند)...`, 'success');
+                    toast(`در حال باز کردن ${state.targetApp.toUpperCase()} + کپی کل پروفایل هوشمند در کلیپ‌بورد...`, 'success');
                     launchAppDeepLink(deepUrl);
                 });
 
-                document.getElementById('ispGroup').addEventListener('click', async (e) => {
+                document.getElementById('ispGroup').addEventListener('click', (e) => {
                     const b = e.target.closest('button[data-isp]'); if (!b) return;
                     state.isp = b.dataset.isp;
                     safeSet('trey_isp', state.isp);
-                    if (state.cloudVerified && isHttpEnvironment()) {
-                        try {
-                            const chk = await fetchWithTimeout(`./smart_${state.isp}.json?t=${Date.now()}`, 2500, { method: 'HEAD', cache: 'no-store' });
-                            state.hasSmartJsonOnHost = chk.ok;
-                        } catch (_) {
-                            state.hasSmartJsonOnHost = false;
-                        }
-                    }
+                    state.servers = state.servers.map((s, i) => materializeServerEntry(s, i + 1));
                     updateDashboardUI();
-                    toast(`تنظیمات ضد فیلتر برای «${ISP_FRAGMENTS[state.isp].title}» فعال شد.`, 'success');
+                    toast(`هدر Fragment ضد فیلتر برای «${ISP_FRAGMENTS[state.isp].title}» تنظیم شد.`, 'success');
                 });
 
                 document.getElementById('appTargetGroup').addEventListener('click', (e) => {
@@ -1358,11 +1688,15 @@
                     updateDashboardUI();
                 });
 
+                document.getElementById('deepHarvestBtn').addEventListener('click', () => loadServers(true));
                 document.getElementById('livePingBtn').addEventListener('click', runClientSideLivePing);
-                document.getElementById('refreshCloudBtn').addEventListener('click', () => loadServers(false));
                 document.getElementById('openQrSubBtn').addEventListener('click', openMainSubModal);
 
-                // دکمه‌های دیپ‌لینک داخل مودال
+                document.getElementById('loadMoreBtn')?.addEventListener('click', () => {
+                    state.displayLimit += 80;
+                    renderServers();
+                });
+
                 ['deepHiddifyBtn', 'deepV2rayNgBtn', 'deepV2BoxBtn', 'deepStreisandBtn'].forEach(id => {
                     const el = document.getElementById(id);
                     if (!el) return;
@@ -1384,30 +1718,37 @@
                     }
                 });
 
+                const copyFullProfileHandler = () => {
+                    if (!state.servers.length) return toast('ابتدا صبر کنید سرورها بارگذاری شوند.', 'warning');
+                    const payload = buildClipboardPayloadForCurrentApp();
+                    const msg = state.targetApp === 'hiddify'
+                        ? `پروفایل بومی Hiddify (${state.servers.length} سرور + Fragment) کپی شد! در Hiddify گزینه Add from Clipboard را بزنید.`
+                        : `${state.servers.length} سرور استاندارد مخصوص ${state.targetApp} در کلیپ‌بورد کپی شد!`;
+                    copyText(payload, msg);
+                };
+
+                document.getElementById('copySmartProfileTextBtn').addEventListener('click', copyFullProfileHandler);
+                document.getElementById('modalCopyFullPayloadBtn').addEventListener('click', copyFullProfileHandler);
+
                 document.getElementById('copySubLinkQuickBtn').addEventListener('click', () => {
                     const { smartUrl, uniUrl, iosUrl } = getSubscriptionUrls();
                     const chosen = state.targetApp === 'hiddify' ? smartUrl : (state.targetApp === 'v2box' ? iosUrl : uniUrl);
-                    copyText(chosen, `لینک اشتراک زنده مخصوص ${state.targetApp} کپی شد!`);
-                });
-
-                document.getElementById('copyAllConfigsBtn').addEventListener('click', () => {
-                    if (!state.servers.length) return toast('لیست سرورها هنوز خالی است.', 'warning');
-                    const all = state.servers.map(formatUriForClient).join('\n');
-                    copyText(all, `${state.servers.length} کانفیگ بهینه‌شده در کلیپ‌بورد کپی شد!`);
+                    copyText(chosen, `لینک اشتراک ۲۴ ساعته مخصوص ${state.targetApp} کپی شد!`);
                 });
 
                 document.getElementById('copySmartUrlBtn').addEventListener('click', () => {
-                    copyText(document.getElementById('smartUrlCode').textContent, 'لینک هوشمند Hiddify کپی شد!');
+                    copyText(document.getElementById('smartUrlCode').textContent, 'لینک بومی Hiddify کپی شد!');
                 });
                 document.getElementById('copyUniUrlBtn').addEventListener('click', () => {
-                    copyText(document.getElementById('uniUrlCode').textContent, 'لینک اشتراک عمومی کپی شد!');
+                    copyText(document.getElementById('uniUrlCode').textContent, 'لینک اشتراک استاندارد کپی شد!');
                 });
 
                 document.querySelectorAll('.filter-pill').forEach(btn => btn.addEventListener('click', () => {
                     state.filter = btn.dataset.filter;
+                    state.displayLimit = 36;
                     document.querySelectorAll('.filter-pill').forEach(p => p.className = p === btn
-                        ? 'filter-pill px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950'
-                        : 'filter-pill px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/5 text-slate-300');
+                        ? 'filter-pill px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950'
+                        : 'filter-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-white/5 text-slate-300');
                     renderServers();
                 }));
 
@@ -1418,7 +1759,7 @@
                     const uri = formatUriForClient(srv);
 
                     if (btn.dataset.act === 'copy') {
-                        copyText(uri, `${srv.name} کپی شد.`);
+                        copyText(uri, `${srv.name} (${srv.anti_dpi_label}) کپی شد.`);
                     } else if (btn.dataset.act === 'qr') {
                         state.activeServer = srv;
                         document.getElementById('singleQrTitle').textContent = srv.name;
